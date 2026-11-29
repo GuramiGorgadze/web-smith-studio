@@ -13,6 +13,7 @@ import styles from "./ProjectHero.module.scss";
 /**
  * Case-study header: title, quick facts and a large picture of the site inside a browser window.
  * A client project with a `domain` shows its real address in the window and links to the live site.
+ * On wide screens the quick facts sit to the right of the title instead of under it.
  */
 export function ProjectHero({ project }) {
   const { t, ui } = useI18n();
@@ -24,40 +25,44 @@ export function ProjectHero({ project }) {
       <BackdropGlow variant="hero" />
       <Container>
         <Reveal className={styles.head}>
-          <Link to="/work" className={styles.back}>
-            <ArrowLeft size={16} aria-hidden="true" />
-            {text.allWork}
-          </Link>
+          <div className={styles.intro}>
+            <Link to="/work" className={styles.back}>
+              <ArrowLeft size={16} aria-hidden="true" />
+              {text.allWork}
+            </Link>
 
-          <div className={styles.badges}>
-            <Badge variant="outline">{project.categoryLabel}</Badge>
-            {project.isConcept ? <Badge variant="muted">{text.concept}</Badge> : null}
+            <div className={styles.badges}>
+              <Badge variant="outline">{project.categoryLabel}</Badge>
+              {project.isConcept ? <Badge variant="muted">{text.concept}</Badge> : null}
+            </div>
+
+            <h1 className={styles.title}>{project.name}</h1>
+            <p className={styles.tagline}>{project.tagline}</p>
           </div>
 
-          <h1 className={styles.title}>{project.name}</h1>
-          <p className={styles.tagline}>{project.tagline}</p>
+          <div className={styles.facts}>
+            <dl className={styles.meta}>
+              <div className={styles.metaItem}>
+                <dt>{text.year}</dt>
+                <dd>{project.year}</dd>
+              </div>
+              <div className={styles.metaItem}>
+                <dt>{text.type}</dt>
+                <dd>{project.isConcept ? text.conceptProject : text.clientProject}</dd>
+              </div>
+              <div className={styles.metaItem}>
+                <dt>{text.services}</dt>
+                <dd>{project.services.join(", ")}</dd>
+              </div>
+            </dl>
 
-          <dl className={styles.meta}>
-            <div className={styles.metaItem}>
-              <dt>{text.year}</dt>
-              <dd>{project.year}</dd>
-            </div>
-            <div className={styles.metaItem}>
-              <dt>{text.services}</dt>
-              <dd>{project.services.join(", ")}</dd>
-            </div>
-            <div className={styles.metaItem}>
-              <dt>{text.type}</dt>
-              <dd>{project.isConcept ? text.conceptProject : text.clientProject}</dd>
-            </div>
-          </dl>
-
-          {live ? (
-            <ArrowLink href={`https://${project.domain}`}>
-              {text.visit}
-              <span className="srOnly">{ui.newTab}</span>
-            </ArrowLink>
-          ) : null}
+            {live ? (
+              <ArrowLink href={`https://${project.domain}`}>
+                {text.visit}
+                <span className="srOnly">{ui.newTab}</span>
+              </ArrowLink>
+            ) : null}
+          </div>
         </Reveal>
 
         <Reveal delay={140} className={styles.frame}>

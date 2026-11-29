@@ -4,7 +4,7 @@
   align-items: center;
   // Leaves room for the navbar and the sticky service menu when an anchor link lands here.
   scroll-margin-top: calc(var(--nav-height) + 5rem);
-  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  padding-block: clamp(2.25rem, 5vw, 3.75rem);
 
   & + & {
     border-top: 1px solid var(--border);
@@ -73,7 +73,12 @@
   border-radius: radius("2xl");
 }
 
-// Oversized outline icon that bleeds off the corner.
+// The drawing of the service at the top of the card.
+.art {
+  --art-height: clamp(10rem, 17vw, 13.5rem);
+}
+
+// Oversized outline icon that bleeds off the corner (for a service without a drawing).
 .watermark {
   position: absolute;
   top: -1.5rem;

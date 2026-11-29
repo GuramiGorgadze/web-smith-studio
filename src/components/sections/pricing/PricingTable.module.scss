@@ -36,12 +36,11 @@
   color: var(--muted-foreground);
 }
 
-.grid {
-  display: grid;
-  gap: 2rem 1.5rem;
-  margin: 0;
-  padding: 1rem 0 0;
-  list-style: none;
+// The package cards, plus the "included" column when it is shown.
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
 
   // Stacked cards stay a readable width on tablets instead of stretching edge to edge.
   @include down("lg") {
@@ -49,6 +48,14 @@
     max-width: 34rem;
     margin-inline: auto;
   }
+}
+
+.grid {
+  display: grid;
+  gap: 2rem 1.5rem;
+  margin: 0;
+  padding: 1rem 0 0;
+  list-style: none;
 
   // One column per package (`--tiers` is set by PricingTable). Cards keep the width they have in a row of
   // three, so two packages sit centred instead of stretching across the page.
@@ -58,6 +65,29 @@
     width: 100%;
     max-width: calc(var(--tiers, 3) * 24rem + (var(--tiers, 3) - 1) * 1.5rem);
     margin-inline: auto;
+  }
+}
+
+// With the "included" column the row is one card wider, and the packages and the column share its tracks
+// (subgrid), so all of them have the same width and height.
+.withIncluded {
+  @include up("lg") {
+    display: grid;
+    grid-template-columns: repeat(var(--columns, 4), minmax(0, 1fr));
+    align-items: stretch;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: calc(var(--columns, 4) * 24rem + (var(--columns, 4) - 1) * 1.5rem);
+    margin-inline: auto;
+    // Room for the "Most popular" badge that sits on the top edge of a card.
+    padding-top: 1rem;
+
+    .grid {
+      grid-column: span var(--tiers, 3);
+      grid-template-columns: subgrid;
+      max-width: none;
+      padding-top: 0;
+    }
   }
 }
 
@@ -80,4 +110,65 @@
     text-underline-offset: 0.25em;
     text-decoration-color: var(--border-strong);
   }
+}
+
+// ---------- What every package includes ----------
+.included {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 2.6vw, 2rem);
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--brand-indigo) 10%, transparent), transparent 55%),
+    color-mix(in srgb, var(--card) 55%, transparent);
+  border: 1px solid var(--border);
+  border-radius: radius("2xl");
+}
+
+.includedHead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.includedTitle {
+  font-size: var(--text-2xl);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.includedList {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  // Spreads the items over the height of the package cards next to it.
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 1.5rem 0 0;
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.includedItem {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--foreground);
+}
+
+.includedIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: radius("sm");
 }

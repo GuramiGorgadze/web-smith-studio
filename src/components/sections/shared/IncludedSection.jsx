@@ -14,6 +14,7 @@ export function IncludedSection({ tone = "muted", id = "included" }) {
     <Section id={id} tone={tone} aria-labelledby={`${id}-heading`}>
       <Reveal>
         <SectionHeading
+          layout="split"
           eyebrow={text.eyebrow}
           titleId={`${id}-heading`}
           title={text.title}

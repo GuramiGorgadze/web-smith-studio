@@ -2,11 +2,12 @@ import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/common/Reveal";
 import { Section } from "@/components/common/Section";
 import { SectionHeading } from "@/components/common/SectionHeading";
+import { DisciplineArt } from "@/components/sections/about/DisciplineArt";
 import { ButtonLink } from "@/components/ui";
 import { useContent } from "@/i18n/I18nContext";
 import styles from "./DisciplinesSection.module.scss";
 
-/** The four disciplines that make up a project, shown as a numbered row. */
+/** The four disciplines that make up a project, shown as a numbered row, each with a small drawing. */
 export function DisciplinesSection({ tone = "default" }) {
   const { disciplines, sections } = useContent();
   const text = sections.disciplines;
@@ -15,6 +16,7 @@ export function DisciplinesSection({ tone = "default" }) {
     <Section id="disciplines" tone={tone} aria-labelledby="disciplines-heading">
       <Reveal>
         <SectionHeading
+          layout="split"
           eyebrow={text.eyebrow}
           titleId="disciplines-heading"
           title={text.title}
@@ -30,6 +32,7 @@ export function DisciplinesSection({ tone = "default" }) {
       <ol className={styles.grid}>
         {disciplines.map((item, index) => (
           <Reveal as="li" key={item.title} delay={index * 80} className={styles.item}>
+            <DisciplineArt index={index} className={styles.art} />
             <span className={styles.number} aria-hidden="true">
               {String(index + 1).padStart(2, "0")}
             </span>

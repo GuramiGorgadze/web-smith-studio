@@ -1,0 +1,55 @@
+.pattern {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.texture {
+  position: absolute;
+  inset: 0;
+}
+
+// A 22px dot grid, the site's main texture.
+.dots {
+  background-image: radial-gradient(circle, var(--pattern-ink) 1px, transparent 1.6px);
+  background-position: center top;
+  background-size: 22px 22px;
+}
+
+// The hairline grid used behind the heroes, for places that need a calmer texture.
+.grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-position: center top;
+  background-size: 56px 56px;
+}
+
+// ---------- Where the texture fades out ----------
+@mixin fade($mask) {
+  // Prefixed first, standard last: the minifier drops the standard property when the order is reversed.
+  -webkit-mask-image: $mask;
+  mask-image: $mask;
+}
+
+.fade-top {
+  @include fade(radial-gradient(75% 70% at 50% 0%, #000 0%, transparent 78%));
+}
+
+.fade-top-right {
+  @include fade(radial-gradient(60% 85% at 100% 0%, #000 0%, transparent 72%));
+}
+
+.fade-bottom {
+  @include fade(radial-gradient(75% 70% at 50% 100%, #000 0%, transparent 78%));
+}
+
+.fade-center {
+  @include fade(radial-gradient(60% 65% at 50% 50%, #000 0%, transparent 78%));
+}
+
+.fade-sides {
+  @include fade(linear-gradient(to right, #000, transparent 28%, transparent 72%, #000));
+}

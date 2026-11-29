@@ -42,7 +42,8 @@ function DesktopTour({ processSteps }) {
 
   return (
     <div className={styles.tour}>
-      <ol className={styles.steps}>
+      {/* --progress fills the rail beside the steps down to the active one. */}
+      <ol className={styles.steps} style={{ "--progress": (active + 0.5) / processSteps.length }}>
         {processSteps.map((item, index) => (
           <li
             key={item.id}
@@ -106,6 +107,7 @@ export function ProcessTour() {
     <Section id="process" aria-labelledby="process-title">
       <Reveal>
         <SectionHeading
+          layout="split"
           eyebrow={text.eyebrow}
           titleId="process-title"
           title={text.title}

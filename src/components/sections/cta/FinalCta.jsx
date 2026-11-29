@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import { LogoMark } from "@/components/brand/LogoMark";
 import { BackdropGlow } from "@/components/common/BackdropGlow";
 import { Eyebrow } from "@/components/common/Eyebrow";
 import { GradientText } from "@/components/common/GradientText";
@@ -22,6 +23,9 @@ export function FinalCta({ variant, showSteps = true }) {
     <Section id="start" aria-labelledby="cta-title" spacing="tight">
       <Reveal className={styles.panel}>
         <BackdropGlow variant="cta" />
+        <span className={styles.mark} aria-hidden="true">
+          <LogoMark size={480} />
+        </span>
 
         <div className={styles.copy}>
           <Eyebrow>{text.eyebrow}</Eyebrow>

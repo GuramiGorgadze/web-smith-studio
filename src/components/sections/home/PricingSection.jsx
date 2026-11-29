@@ -5,7 +5,7 @@ import { PricingTable } from "@/components/sections/pricing/PricingTable";
 import { useContent } from "@/i18n/I18nContext";
 import styles from "./PricingSection.module.scss";
 
-/** Home page pricing: the packages with a care-plan switch. */
+/** Home page pricing: the packages with a care-plan switch, beside what every package includes. */
 export function PricingSection() {
   const { sections } = useContent();
   const text = sections.pricing;
@@ -22,7 +22,7 @@ export function PricingSection() {
         />
       </Reveal>
       <div className={styles.table}>
-        <PricingTable />
+        <PricingTable showIncluded />
       </div>
     </Section>
   );

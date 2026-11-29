@@ -24,6 +24,7 @@ export function WorkShowcase() {
     <Section id="work" tone="muted" aria-labelledby="work-title">
       <Reveal>
         <SectionHeading
+          layout="split"
           eyebrow={text.eyebrow}
           titleId="work-title"
           title={text.title}

@@ -2,15 +2,38 @@
   position: relative;
   isolation: isolate;
   padding-top: calc(var(--nav-height) + clamp(2rem, 5vw, 3.5rem));
-  padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
+  padding-bottom: clamp(1.5rem, 4vw, 3rem);
 }
 
 .head {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
   gap: 1.25rem;
   max-width: 52rem;
+
+  // Wide screens: the title on the left, the quick facts and the live link on the right, ending on one line.
+  @include up("lg") {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+    align-items: end;
+    gap: 1.5rem clamp(3rem, 6vw, 5.5rem);
+    max-width: none;
+  }
+}
+
+.intro,
+.facts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.facts {
+  @include up("lg") {
+    padding-bottom: 0.35rem;
+  }
 }
 
 .back {
@@ -56,6 +79,11 @@
   margin: 0.5rem 0 0;
   padding-top: 1.5rem;
   border-top: 1px solid var(--border);
+
+  @include up("lg") {
+    align-self: stretch;
+    margin-top: 0;
+  }
 }
 
 .metaItem {
@@ -76,5 +104,5 @@
 }
 
 .frame {
-  margin-top: clamp(2.5rem, 6vw, 4rem);
+  margin-top: clamp(2rem, 5vw, 3.5rem);
 }

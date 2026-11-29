@@ -1,10 +1,11 @@
 import { AnimatedNumber } from "@/components/common/AnimatedNumber";
 import { Container } from "@/components/common/Container";
 import { Reveal } from "@/components/common/Reveal";
+import { StatArt } from "@/components/sections/home/StatArt";
 import { useContent } from "@/i18n/I18nContext";
 import styles from "./StatsStrip.module.scss";
 
-/** Three big numbers directly under the hero. */
+/** Three big numbers directly under the hero, each with a small picture of what it means. */
 export function StatsStrip() {
   const { stats, sections } = useContent();
 
@@ -17,7 +18,11 @@ export function StatsStrip() {
               <dt className={styles.value}>
                 <AnimatedNumber value={stat.value} prefix={stat.prefix} suffix={stat.suffix} />
               </dt>
-              <dd className={styles.label}>{stat.label}</dd>
+              <dd className={styles.label}>
+                {stat.label}
+                {/* Inside the dd (a dl only allows dt and dd in each group), placed in the cell's corner. */}
+                <StatArt id={stat.id} className={styles.art} />
+              </dd>
             </div>
           ))}
         </Reveal>

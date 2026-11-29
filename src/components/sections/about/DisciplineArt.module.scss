@@ -1,0 +1,101 @@
+.art {
+  display: block;
+  width: auto;
+  height: 3.75rem;
+  overflow: visible;
+}
+
+.stopSky {
+  stop-color: var(--brand-sky);
+}
+
+.stopBlue {
+  stop-color: var(--brand-blue);
+}
+
+.stopPeriwinkle {
+  stop-color: var(--brand-periwinkle);
+}
+
+.line,
+.handleLine,
+.faint {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 1.2;
+}
+
+.faint {
+  stroke-dasharray: 3 3;
+}
+
+.node,
+.panel {
+  fill: var(--art-surface);
+  stroke: var(--border-strong);
+  stroke-width: 1;
+}
+
+.ink {
+  fill: var(--art-ink);
+}
+
+.inkStrong {
+  fill: var(--art-ink-strong);
+}
+
+.brand {
+  fill: color-mix(in srgb, var(--brand-periwinkle) 70%, transparent);
+}
+
+.curve,
+.pulse {
+  fill: none;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.anchor {
+  fill: var(--background);
+  stroke: var(--brand-periwinkle);
+  stroke-width: 1.5;
+}
+
+.handle {
+  fill: var(--brand-periwinkle);
+}
+
+.swatchSky {
+  fill: var(--brand-sky);
+  stroke: var(--background);
+  stroke-width: 2;
+}
+
+.swatchIndigo {
+  fill: var(--brand-indigo);
+  stroke: var(--background);
+  stroke-width: 2;
+}
+
+.swatchLavender {
+  fill: var(--brand-lavender);
+  stroke: var(--background);
+  stroke-width: 2;
+}
+
+.brackets,
+.check {
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.brackets {
+  stroke: var(--accent);
+}
+
+.check {
+  stroke: #ffffff;
+}

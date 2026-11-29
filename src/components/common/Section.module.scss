@@ -35,3 +35,10 @@
 .divider {
   border-top: 1px solid var(--border);
 }
+
+// Two sections in a row on the same plain background read as one open space, so the second one starts
+// closer instead of stacking its full padding on top of the first one's. Bands (`muted`) and sections with
+// a divider keep their full padding, because their edge is visible.
+.default:not(.divider) + .default:not(.divider, .space-none) {
+  padding-top: calc(#{$section-space} * 0.4);
+}

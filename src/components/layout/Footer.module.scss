@@ -1,6 +1,8 @@
 .footer {
   position: relative;
-  margin-top: clamp(2rem, 6vw, 5rem);
+  overflow: hidden;
+  // Every page ends with a padded section, so the footer only adds a small step of its own.
+  margin-top: clamp(1rem, 2.5vw, 2rem);
   background: color-mix(in srgb, var(--card) 45%, transparent);
   border-top: 1px solid var(--border);
 }
@@ -8,8 +10,8 @@
 .inner {
   display: flex;
   flex-direction: column;
-  gap: 3.5rem;
-  padding-block: clamp(3rem, 7vw, 5rem) 2rem;
+  gap: clamp(2.5rem, 5vw, 3.5rem);
+  padding-block: clamp(2.75rem, 6vw, 4.5rem) 2rem;
 }
 
 .top {
@@ -138,4 +140,27 @@
   @include down("md") {
     width: 100%;
   }
+}
+
+// The studio's name across the bottom of the footer, cut by the page edge.
+.wordmark {
+  margin: 0 0 -0.2em;
+  padding-inline: $gutter;
+  overflow: hidden;
+  font-size: clamp(4rem, 17vw, 15rem);
+  font-weight: 650;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  text-align: center;
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+  @include gradient-text(
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--brand-periwinkle) 22%, transparent) 0%,
+      color-mix(in srgb, var(--brand-periwinkle) 6%, transparent) 70%,
+      transparent 100%
+    )
+  );
 }

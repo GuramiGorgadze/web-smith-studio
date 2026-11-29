@@ -1,7 +1,7 @@
 .grid {
   display: grid;
   gap: 1.25rem;
-  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+  margin: $section-heading-gap 0 0;
   padding: 0;
   list-style: none;
 
@@ -42,6 +42,33 @@
   flex-direction: column;
   gap: 1.5rem;
   padding: 1.75rem;
+}
+
+// The drawing at the top of each card. The two wide cards get a taller one.
+.art {
+  --art-height: clamp(9rem, 14vw, 11.5rem);
+
+  svg {
+    transition: transform dur("slow") $ease-out;
+  }
+
+  @include hover-device {
+    .card:hover & svg {
+      transform: translateY(-4px);
+    }
+  }
+
+  @include reduced-motion {
+    .card:hover & svg {
+      transform: none;
+    }
+  }
+}
+
+.wide .art {
+  @include up("lg") {
+    --art-height: clamp(9rem, 15.5vw, 13.5rem);
+  }
 }
 
 .body {

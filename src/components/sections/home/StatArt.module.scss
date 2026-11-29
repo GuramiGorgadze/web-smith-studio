@@ -1,0 +1,109 @@
+.art {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.stopSky {
+  stop-color: var(--brand-sky);
+}
+
+.stopBlue {
+  stop-color: var(--brand-blue);
+}
+
+.stopPeriwinkle {
+  stop-color: var(--brand-periwinkle);
+}
+
+// ---------- 48h timeline ----------
+.timeline {
+  width: 5.75rem;
+  height: auto;
+  overflow: visible;
+}
+
+.track {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+}
+
+.tick {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+.check {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+// ---------- 95+ score ring ----------
+.ringWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ringTrack {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 5;
+}
+
+.ringValue {
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.ringIcon {
+  position: relative;
+  color: var(--accent);
+}
+
+// ---------- 100% ownership ----------
+.tiles {
+  display: inline-flex;
+}
+
+.tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  color: var(--accent);
+  background:
+    var(--gradient-brand-soft),
+    var(--card);
+  border: 1px solid color-mix(in srgb, var(--brand-periwinkle) 30%, var(--border));
+  border-radius: radius("sm");
+  box-shadow: 0 0 0 3px var(--card);
+
+  & + & {
+    margin-left: -0.45rem;
+  }
+
+  &:nth-child(2) {
+    transform: translateY(-0.35rem);
+  }
+}

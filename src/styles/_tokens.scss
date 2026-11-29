@@ -18,6 +18,15 @@ $container-wide: 1320px;
 $gutter: clamp(1.25rem, 4vw, 2rem);
 $nav-height: 68px;
 
+// Vertical rhythm. Change these three to make the whole site airier or tighter.
+// The padding above and below a section's content (56px on phones, 96px on wide screens). Two sections in
+// a row on the same plain background share one gap instead of doubling it (see Section.module.scss).
+$section-space: clamp(3.5rem, 7vw, 6rem);
+// From a section's heading to the content under it.
+$section-heading-gap: clamp(2rem, 4vw, 3.25rem);
+// The space above an inner page's title, below the navigation bar.
+$page-hero-space: clamp(2.25rem, 5.5vw, 4.5rem);
+
 // Layering scale. Never use arbitrary z-index values.
 $z-layers: (
   "base": 0,

@@ -83,6 +83,11 @@ export function Footer() {
           <p className={styles.note}>{site.workingModel}</p>
         </div>
       </Container>
+
+      {/* The studio's name, set large and fading into the bottom edge: a signature under every page. */}
+      <p className={styles.wordmark} aria-hidden="true" lang="en">
+        {site.shortName}
+      </p>
     </footer>
   );
 }

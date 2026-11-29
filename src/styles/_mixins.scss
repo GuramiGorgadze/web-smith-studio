@@ -47,7 +47,7 @@
 }
 
 @mixin section-y($scale: 1) {
-  padding-block: calc(clamp(4.5rem, 10vw, 8.5rem) * #{$scale});
+  padding-block: calc(#{t.$section-space} * #{$scale});
 }
 
 @mixin visually-hidden {

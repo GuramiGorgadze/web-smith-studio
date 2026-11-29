@@ -1,8 +1,39 @@
 .hero {
   position: relative;
   isolation: isolate;
-  padding-top: calc(var(--nav-height) + clamp(3rem, 8vw, 6.5rem));
-  padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
+  padding-top: calc(var(--nav-height) + #{$page-hero-space});
+  padding-bottom: clamp(1.75rem, 4vw, 3rem);
+}
+
+// ---------- Decoration ----------
+// Fades out towards the bottom of the hero, so nothing ends on a hard edge where the next section starts.
+.decor {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 98%);
+  mask-image: linear-gradient(to bottom, #000 45%, transparent 98%);
+}
+
+// The brand mark as a watermark on the right, cut by the edge of the page.
+.mark {
+  position: absolute;
+  top: calc(var(--nav-height) - 1.5rem);
+  right: -4.5rem;
+  opacity: var(--watermark-opacity);
+
+  svg {
+    display: block;
+    width: auto;
+    max-width: none;
+    height: clamp(16rem, 40vw, 36rem);
+  }
+
+  @include up("lg") {
+    right: calc(max(0px, (100vw - #{$container-width}) / 2) - 9rem);
+  }
 }
 
 .copy {
@@ -12,10 +43,25 @@
   max-width: 50rem;
 }
 
-.center .copy {
-  align-items: center;
-  margin-inline: auto;
-  text-align: center;
+.lead,
+.support {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.center {
+  .copy,
+  .lead,
+  .support {
+    align-items: center;
+    text-align: center;
+  }
+
+  .copy {
+    margin-inline: auto;
+  }
 }
 
 .title {
@@ -35,9 +81,35 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 0.5rem;
+  margin-top: 0.25rem;
 }
 
 .center .actions {
   justify-content: center;
+}
+
+// Wide screens: the title on the left, the introduction and the buttons on the right, both ending on the
+// same line. The row is used edge to edge instead of leaving its right half empty, and the hero gets shorter.
+.split .copy {
+  @include up("lg") {
+    display: grid;
+    // The right column stays wide enough for two buttons side by side, down to 1024px.
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 1.5rem clamp(3rem, 6vw, 5.5rem);
+    max-width: none;
+  }
+}
+
+.split .title {
+  @include up("lg") {
+    font-size: clamp(2.5rem, 4.9vw, 4.25rem);
+  }
+}
+
+.split .support {
+  @include up("lg") {
+    // Lines up the last line of the description with the last line of the title.
+    padding-bottom: 0.35rem;
+  }
 }

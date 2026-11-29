@@ -16,6 +16,7 @@ export function EstimatorSection({ tone = "default", packagesTo }) {
       <BackdropGlow variant="section" />
       <Reveal>
         <SectionHeading
+          layout="split"
           eyebrow={text.eyebrow}
           titleId="estimator-heading"
           title={text.title}
