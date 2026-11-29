@@ -17,14 +17,17 @@ const options = [
   { value: "system", icon: Monitor },
 ];
 
-/** Light / dark / system switcher built on the Radix dropdown menu. */
+/**
+ * Light / dark / system switcher built on the Radix dropdown menu. It is not modal: a three-item menu has no
+ * reason to lock the page, and locking it hides the scrollbar, which made the whole page jump.
+ */
 export function ThemeToggle() {
   const { theme, resolvedTheme, setTheme } = useTheme();
   const { ui } = useI18n();
   const TriggerIcon = resolvedTheme === "light" ? Sun : Moon;
 
   return (
-    <DropdownMenu>
+    <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
         <button type="button" className={styles.trigger} aria-label={ui.theme.change}>
           <TriggerIcon size={18} aria-hidden="true" />

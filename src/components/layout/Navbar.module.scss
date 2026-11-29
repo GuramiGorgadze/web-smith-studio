@@ -3,6 +3,10 @@
   inset: 0 0 auto 0;
   z-index: z("nav");
   height: var(--nav-height);
+  // A dialog, the mobile menu or a select box locks the page's scrolling while it is open, so the scrollbar
+  // disappears and the window gets wider. Radix publishes the scrollbar's width in this variable: padding by it
+  // keeps everything in the navigation bar exactly where it was, while its background still runs to the edge.
+  padding-right: var(--removed-body-scroll-bar-size, 0px);
   border-bottom: 1px solid transparent;
   transition:
     background-color dur("base") $ease-out,
