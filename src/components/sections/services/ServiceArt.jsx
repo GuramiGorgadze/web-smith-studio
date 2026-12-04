@@ -229,8 +229,8 @@ function SeoArt({ g }) {
 
 const uptime = Array.from({ length: 40 }, (_, index) => index);
 
-/** Care and growth plans: uptime monitoring and a log of updates and backups, all ticked off. */
-function CareArt({ g }) {
+/** Domain and hosting: the site up and running, and the domain, certificate and renewal ticked off. */
+function HostingArt({ g }) {
   return (
     <>
       <rect x="16" y="16" width="288" height="168" rx="10" className={styles.window} />
@@ -280,7 +280,7 @@ const arts = {
   "landing-pages": LandingArt,
   redesigns: RedesignArt,
   "seo-performance": SeoArt,
-  "care-plans": CareArt,
+  "domain-hosting": HostingArt,
 };
 
 /** True when a service has a drawing, so callers can fall back to its icon. */

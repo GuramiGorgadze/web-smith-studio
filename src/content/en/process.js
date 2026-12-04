@@ -59,9 +59,9 @@ export const processSteps = [
     screen: "growth",
     title: "Keep improving after launch",
     description:
-      "An optional care plan covers security, updates, backups and monthly improvements, guided by what your analytics say real visitors do.",
+      "Your domain and hosting can stay with us, and whenever you want changes we make them, guided by what your analytics say real visitors do.",
     url: "yourbusiness.com/insights",
-    chips: ["uptime watched", "monthly updates", "reports in plain English"],
+    chips: ["domain and hosting", "changes on request", "analytics in plain English"],
   },
 ];
 

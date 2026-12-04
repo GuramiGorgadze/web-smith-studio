@@ -23,12 +23,12 @@ export function renderNotification({ inquiry, id, receivedAt, config }) {
   const projectType = resolve("projectType", ids.projectType, inquiry.projectType, labelFor("projectType", "unsure", locale));
   const budget = resolve("budget", ids.budget, inquiry.budget, labelFor("budget", "unsure", locale));
   const timeline = resolve("timeline", ids.timeline, inquiry.timeline, "—");
-  const care =
-    ids.care === true
-      ? labelFor("care", "yes", locale)
-      : ids.care === false
-        ? labelFor("care", "no", locale)
-        : inquiry.careInterest || labelFor("care", "no", locale);
+  const hosting =
+    ids.hosting === true
+      ? labelFor("hosting", "yes", locale)
+      : ids.hosting === false
+        ? labelFor("hosting", "no", locale)
+        : inquiry.hostingInterest || labelFor("hosting", "no", locale);
   const urgent = ids.timeline ? ids.timeline === "asap" : URGENT_TIMELINE.test(inquiry.timeline);
 
   // The reply is prefilled in the visitor's language, so answering takes one tap.
@@ -48,7 +48,7 @@ export function renderNotification({ inquiry, id, receivedAt, config }) {
     [t.labels.projectType, projectType],
     [t.labels.budget, budget],
     [t.labels.timeline, timeline],
-    [t.labels.care, care],
+    [t.labels.hosting, hosting],
   ].filter(Boolean);
 
   const estimate = inquiry.estimate
@@ -93,7 +93,7 @@ ${quote(nl2br(inquiry.message))}`;
     `${t.labels.projectType}: ${projectType}`,
     `${t.labels.budget}: ${budget}`,
     `${t.labels.timeline}: ${timeline}`,
-    `${t.labels.care}: ${care}`,
+    `${t.labels.hosting}: ${hosting}`,
     ...(inquiry.estimate ? ["", `${t.estimateTitle}:`, inquiry.estimate] : []),
     "",
     `${t.messageTitle}:`,

@@ -1,15 +1,6 @@
-const usd = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "USD",
-  maximumFractionDigits: 0,
-});
+// Prices are written out by formatMoney() in src/lib/currency.js, in the visitor's currency.
 
-/** 4250 -> "$4,250" */
-export function formatUSD(value) {
-  return usd.format(Math.round(value));
-}
-
-/** Round to the nearest step (default $50) so ranges never look falsely precise. */
+/** Round to the nearest step (default 50, in dollars or lari) so ranges never look falsely precise. */
 export function roundTo(value, step = 50) {
   return Math.round(value / step) * step;
 }

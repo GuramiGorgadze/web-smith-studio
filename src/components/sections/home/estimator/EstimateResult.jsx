@@ -6,7 +6,6 @@ import { useContent, useI18n } from "@/i18n/I18nContext";
 import { Link } from "@/i18n/Link";
 import { Rich } from "@/i18n/Rich";
 import { estimateToSearchParams } from "@/lib/estimator";
-import { formatUSD } from "@/lib/format";
 import styles from "./EstimateResult.module.scss";
 
 /**
@@ -14,7 +13,7 @@ import styles from "./EstimateResult.module.scss";
  * `packagesTo` is where the "packages" link in the footnote goes: the packages section of the home page.
  */
 export function EstimateResult({ input, result, packagesTo = "/#pricing" }) {
-  const { t } = useI18n();
+  const { t, money } = useI18n();
   const { sections, estimator: words } = useContent();
   const text = sections.estimatorTool.result;
 
@@ -31,15 +30,15 @@ export function EstimateResult({ input, result, packagesTo = "/#pricing" }) {
           {text.title}
         </span>
         <p className={styles.range} aria-hidden="true">
-          <span className="tabular">{formatUSD(low)}</span>
+          <span className="tabular">{money(low)}</span>
           <span className={styles.dash}>{text.rangeDash}</span>
-          <span className="tabular">{formatUSD(high)}</span>
+          <span className="tabular">{money(high)}</span>
         </p>
         {/* The animated figures above change every frame, so screen readers get the settled values instead. */}
         <p className="srOnly" aria-live="polite" aria-atomic="true">
           {t(text.announce, {
-            low: formatUSD(result.low),
-            high: formatUSD(result.high),
+            low: money(result.low),
+            high: money(result.high),
             weeksLow: result.weeksLow,
             weeksHigh: result.weeksHigh,
           })}
@@ -58,7 +57,7 @@ export function EstimateResult({ input, result, packagesTo = "/#pricing" }) {
               <span className={styles.track} aria-hidden="true">
                 <span className={styles.fill} style={{ width: `${Math.max(2, (part.value / total) * 100)}%` }} />
               </span>
-              <span className={styles.amount}>{formatUSD(Math.round(part.value / 50) * 50)}</span>
+              <span className={styles.amount}>{money(Math.round(part.value / 50) * 50)}</span>
             </li>
           ))}
         </ul>

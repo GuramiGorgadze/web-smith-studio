@@ -7,7 +7,8 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
 import { marksOf } from "../src/i18n/text.js";
-import { SITE_TYPES } from "../src/lib/estimator.js";
+import { CURRENCIES } from "../src/lib/currency.js";
+import { FEATURES, SITE_TYPES, priceVars } from "../src/lib/estimator.js";
 import { CONTENT_LOCALES, GEORGIAN, ROOT, getAt, kindOf, leaves, loadLocale, moduleNames, pathToString } from "./helpers/content.js";
 
 // Every language with a content folder, including one that is switched off (Georgian, for now): its words must
@@ -48,6 +49,7 @@ const DATA_KEYS_OUTSIDE_TEXT = new Set([
   "url",
   "domain",
   "image",
+  "currency",
   "typeName",
   "tabs",
   "category",
@@ -302,20 +304,78 @@ describe("the content of every language", () => {
         }
       });
 
-      it("has FAQ answers that name a price only when the pricing page does", () => {
-        const prices = new Set(content.pricing.tiers.map((tier) => tier.from));
+      it("quotes every package's price in the cost answer, through a price mark that follows the currency", () => {
         const cost = content.faqs.items.find((item) => item.id === "cost");
         assert.ok(cost, "the cost question exists");
-        const named = [...cost.answer.matchAll(/\$([\d,]+)/g)].map((match) => Number(match[1].replace(/,/g, "")));
-        for (const price of prices) assert.ok(named.includes(price), `the cost answer names $${price}`);
+        for (const tier of content.pricing.tiers) {
+          assert.ok(cost.answer.includes(`{${tier.type}Price}`), `the cost answer quotes {${tier.type}Price}`);
+        }
       });
 
-      it("sets its starting prices from the estimator's numbers", () => {
-        for (const tier of content.pricing.tiers) {
-          const type = SITE_TYPES.find((item) => item.id === tier.type);
-          assert.ok(type, `${tier.id}: the estimator has a ${tier.type} type`);
-          assert.equal(tier.from, type.base, `${tier.id}: starting price matches the estimator`);
+      it("writes no price by hand: every amount in a sentence comes from a price mark", () => {
+        const problems = [];
+        for (const { parts, value } of leaves(content)) {
+          if (typeof value !== "string" || isData(parts)) continue;
+          // The budget ranges are labels of fixed amounts in each currency, on purpose.
+          if (parts[0] === "contact" && parts[1] === "budgetOptions") continue;
+          if (/[$₾]\s?\d|\d\s?₾/.test(value)) problems.push(`${pathToString(parts)}: ${value.slice(0, 70)}`);
         }
+        assert.deepEqual(problems, []);
+      });
+
+      it("uses only price marks that exist, and they fill in every currency", () => {
+        const known = new Set(Object.keys(priceVars()));
+        for (const { parts, value } of leaves(content)) {
+          if (typeof value !== "string") continue;
+          for (const [, mark] of value.matchAll(/\{(\w+Price)\}/g)) {
+            assert.ok(known.has(mark), `${pathToString(parts)}: {${mark}} is not a price the estimator knows`);
+          }
+        }
+        for (const currency of CURRENCIES) {
+          for (const value of Object.values(priceVars(currency))) {
+            assert.match(value, currency === "GEL" ? /^[\d,]+₾$/ : /^\$[\d,]+$/);
+          }
+        }
+      });
+
+      it("takes each package's price from a site type of the estimator", () => {
+        for (const tier of content.pricing.tiers) {
+          assert.ok(SITE_TYPES.some((item) => item.id === tier.type), `${tier.id}: the estimator has a ${tier.type} type`);
+          assert.equal("from" in tier, false, `${tier.id}: the price comes from the estimator, not from pricing.js`);
+        }
+      });
+
+      it("prices landing pages, business websites and domain and hosting the same as the estimator", () => {
+        const sources = {
+          landing: SITE_TYPES.find((type) => type.id === "landing"),
+          business: SITE_TYPES.find((type) => type.id === "business"),
+          hosting: FEATURES.find((feature) => feature.id === "hosting"),
+        };
+        for (const service of content.services) {
+          const source = sources[service.contactType];
+          if (!source) continue;
+          assert.equal(service.from, source.base ?? source.price, `${service.slug}: dollar price`);
+          assert.equal(service.gel, source.gel, `${service.slug}: fixed lari price`);
+        }
+        assert.ok(content.services.some((service) => service.contactType === "hosting"), "domain and hosting is a service");
+      });
+
+      it("offers the same budget ranges in every currency, in order, each list ending with an open range", () => {
+        const options = content.contact.budgetOptions;
+        const counts = new Set();
+        for (const currency of CURRENCIES) {
+          const ranges = options.filter((option) => option.currency === currency);
+          counts.add(ranges.length);
+          assert.ok(ranges.length >= 3, `${currency}: ranges`);
+          const tops = ranges.slice(0, -1).map((option) => option.max);
+          assert.ok(
+            tops.every((top, index) => typeof top === "number" && (index === 0 || top > tops[index - 1])),
+            `${currency}: the tops of the ranges rise`,
+          );
+          assert.equal(ranges.at(-1).max, undefined, `${currency}: the last range is open`);
+        }
+        assert.equal(counts.size, 1, "every currency has the same number of ranges");
+        assert.ok(options.some((option) => option.id === "unsure" && !option.currency), "not sure yet, in every currency");
       });
     });
   }

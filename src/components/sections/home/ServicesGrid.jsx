@@ -9,7 +9,6 @@ import { ButtonLink } from "@/components/ui";
 import { useI18n } from "@/i18n/I18nContext";
 import { Link } from "@/i18n/Link";
 import { cn } from "@/lib/cn";
-import { formatUSD } from "@/lib/format";
 import styles from "./ServicesGrid.module.scss";
 
 /**
@@ -25,7 +24,7 @@ function wideCount(total) {
  * `tone="muted"` sets it on a lifted band.
  */
 export function ServicesGrid({ tone = "default" }) {
-  const { content, ui, t } = useI18n();
+  const { content, ui, t, price } = useI18n();
   const text = content.sections.servicesGrid;
   const wide = wideCount(content.services.length);
 
@@ -71,8 +70,8 @@ export function ServicesGrid({ tone = "default" }) {
               </div>
               <div className={styles.foot}>
                 <span className={styles.price}>
-                  {t(service.recurring === "monthly" ? ui.prices.fromMonthly : ui.prices.from, {
-                    price: formatUSD(service.from),
+                  {t(service.recurring === "yearly" ? ui.prices.fromYearly : ui.prices.from, {
+                    price: price(service.from, service.gel),
                   })}
                 </span>
                 <ArrowRight size={18} className={styles.arrow} aria-hidden="true" />

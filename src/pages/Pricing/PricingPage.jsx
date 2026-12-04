@@ -26,9 +26,9 @@ export default function PricingPage() {
     <>
       <Seo
         title={text.seoTitle}
-        description={text.seoDescription}
+        description={i18n.t(text.seoDescription)}
         path="/pricing"
-        jsonLd={[breadcrumbJsonLd(i18n, [{ name: text.seoTitle, path: "/pricing" }]), faqJsonLd(faqs.items)]}
+        jsonLd={[breadcrumbJsonLd(i18n, [{ name: text.seoTitle, path: "/pricing" }]), faqJsonLd(i18n, faqs.items)]}
       />
 
       <PageHero

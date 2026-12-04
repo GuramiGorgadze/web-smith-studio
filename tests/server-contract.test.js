@@ -60,11 +60,11 @@ describe("website and mail server", () => {
     });
   }
 
-  it("word the care-plan answer the same way", messages ? {} : missing("the server messages"), () => {
+  it("word the domain-and-hosting answer the same way", messages ? {} : missing("the server messages"), () => {
     for (const code of CONTENT_LOCALES) {
-      const { careYes, careNo } = content[code].contact.mail;
-      assert.equal(careYes, messages.optionLabels.care.yes[code], `${code}: yes`);
-      assert.equal(careNo, messages.optionLabels.care.no[code], `${code}: no`);
+      const { hostingYes, hostingNo } = content[code].contact.mail;
+      assert.equal(hostingYes, messages.optionLabels.hosting.yes[code], `${code}: yes`);
+      assert.equal(hostingNo, messages.optionLabels.hosting.no[code], `${code}: no`);
     }
   });
 

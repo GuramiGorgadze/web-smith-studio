@@ -1,6 +1,6 @@
 // All wording used in the emails, in English (en) and Georgian (ka).
 //
-// The website sends stable option ids (for example "business" or "500-1k") next to its labels. The emails are
+// The website sends stable option ids (for example "business" or "usd-500-1000") next to its labels. The emails are
 // written from the tables below, never from text typed or posted by the visitor, so a confirmation email can
 // only ever contain our own words (plus the visitor's own first name and email address).
 
@@ -10,14 +10,19 @@ export const optionLabels = {
     business: { en: "Business website", ka: "ბიზნეს ვებსაიტი" },
     redesign: { en: "Redesign or migration", ka: "რედიზაინი ან მიგრაცია" },
     seo: { en: "SEO and speed", ka: "SEO და სიჩქარე" },
-    care: { en: "Care plan", ka: "მხარდაჭერის გეგმა" },
+    hosting: { en: "Domain and hosting", ka: "დომენი და ჰოსტინგი" },
     unsure: { en: "Not sure yet", ka: "ჯერ არ ვიცი" },
   },
+  // The website shows the ranges of the currency the visitor picked (US dollars or Georgian lari).
   budget: {
-    "under-500": { en: "Under $500", ka: "$500-ზე ნაკლები" },
-    "500-1k": { en: "$500 to $1,000", ka: "$500-დან $1,000-მდე" },
-    "1k-2k": { en: "$1,000 to $2,000", ka: "$1,000-დან $2,000-მდე" },
-    "2k-plus": { en: "$2,000 or more", ka: "$2,000 ან მეტი" },
+    "usd-under-500": { en: "Under $500", ka: "$500-ზე ნაკლები" },
+    "usd-500-1000": { en: "$500 to $1,000", ka: "$500-დან $1,000-მდე" },
+    "usd-1000-2000": { en: "$1,000 to $2,000", ka: "$1,000-დან $2,000-მდე" },
+    "usd-2000-plus": { en: "$2,000 or more", ka: "$2,000 ან მეტი" },
+    "gel-under-1500": { en: "Under 1,500₾", ka: "1,500₾-ზე ნაკლები" },
+    "gel-1500-3000": { en: "1,500₾ to 3,000₾", ka: "1,500₾-დან 3,000₾-მდე" },
+    "gel-3000-5000": { en: "3,000₾ to 5,000₾", ka: "3,000₾-დან 5,000₾-მდე" },
+    "gel-5000-plus": { en: "5,000₾ or more", ka: "5,000₾ ან მეტი" },
     unsure: { en: "Not sure yet", ka: "ჯერ არ ვიცი" },
   },
   timeline: {
@@ -26,8 +31,8 @@ export const optionLabels = {
     "3-plus-months": { en: "In 3 months or more", ka: "3 თვეში ან უფრო გვიან" },
     flexible: { en: "I am flexible", ka: "ვადებში მოქნილი ვარ" },
   },
-  care: {
-    yes: { en: "Yes, please tell me about care plans", ka: "დიახ, მაინტერესებს მხარდაჭერის გეგმები" },
+  hosting: {
+    yes: { en: "Yes, I also need a domain and hosting", ka: "დიახ, დომენი და ჰოსტინგიც მჭირდება" },
     no: { en: "Not right now", ka: "ახლა არა" },
   },
 };
@@ -57,7 +62,7 @@ export const messages = {
         projectType: "Project type",
         budget: "Budget",
         timeline: "Timeline",
-        care: "Care plan",
+        hosting: "Domain and hosting",
       },
       estimateTitle: "Estimate from the website",
       messageTitle: "Message",
@@ -116,7 +121,7 @@ export const messages = {
         projectType: "პროექტის ტიპი",
         budget: "ბიუჯეტი",
         timeline: "ვადა",
-        care: "მხარდაჭერის გეგმა",
+        hosting: "დომენი და ჰოსტინგი",
       },
       estimateTitle: "შეფასება საიტიდან",
       messageTitle: "შეტყობინება",

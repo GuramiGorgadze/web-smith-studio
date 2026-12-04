@@ -11,7 +11,7 @@ const optionalLine = (max) =>
     .transform((value) => singleLine(value ?? ""))
     .pipe(z.string().max(max, `Please keep this under ${max} characters.`));
 
-/** A short machine id such as "business" or "500-1k". Anything else is ignored rather than rejected. */
+/** A short machine id such as "business" or "usd-500-1000". Anything else is ignored rather than rejected. */
 const optionId = z
   .string()
   .regex(/^[a-z0-9-]{1,40}$/)
@@ -46,7 +46,7 @@ export const inquirySchema = z.object({
   projectType: optionalLine(80),
   budget: optionalLine(80),
   timeline: optionalLine(80),
-  careInterest: optionalLine(120),
+  hostingInterest: optionalLine(120),
 
   estimate: z
     .string()
@@ -69,7 +69,7 @@ export const inquirySchema = z.object({
       projectType: optionId,
       budget: optionId,
       timeline: optionId,
-      care: z.boolean().optional().catch(undefined),
+      hosting: z.boolean().optional().catch(undefined),
     })
     .optional()
     .catch(undefined),

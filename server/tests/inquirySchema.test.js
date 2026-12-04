@@ -17,7 +17,7 @@ describe("parseInquiry", () => {
     assert.equal(result.data.name, "Daniel Brooks");
     assert.equal(result.data.email, "daniel@example.com");
     assert.equal(result.data.locale, "en");
-    assert.deepEqual(result.data.ids, { projectType: "landing", budget: "under-500", timeline: "flexible", care: false });
+    assert.deepEqual(result.data.ids, { projectType: "landing", budget: "usd-under-500", timeline: "flexible", hosting: false });
     assert.equal("somethingElse" in result.data, false);
     assert.equal("website" in result.data, false);
   });
@@ -64,11 +64,11 @@ describe("parseInquiry", () => {
     const result = parseInquiry({
       ...sampleInquiries.simpleEn,
       locale: "fr",
-      ids: { projectType: "<script>", budget: 12, timeline: "asap", care: "yes" },
+      ids: { projectType: "<script>", budget: 12, timeline: "asap", hosting: "yes" },
     });
     assert.equal(result.success, true);
     assert.equal(result.data.locale, "en");
-    assert.deepEqual(result.data.ids, { projectType: undefined, budget: undefined, timeline: "asap", care: undefined });
+    assert.deepEqual(result.data.ids, { projectType: undefined, budget: undefined, timeline: "asap", hosting: undefined });
   });
 
   it("accepts Georgian text", () => {

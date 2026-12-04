@@ -41,15 +41,24 @@ export const ui = {
     label: "ენა",
   },
 
+  // ვალუტის გადამრთველი. სიმბოლოები და კოდები ($ USD, ₾ GEL) src/lib/currency.js-შია.
+  currency: {
+    label: "ვალუტა",
+    names: {
+      USD: "აშშ დოლარი",
+      GEL: "ქართული ლარი",
+    },
+  },
+
   footer: {
     copyright: "© {year} {name}. ყველა უფლება დაცულია.",
   },
 
-  // {price} არის ფორმატირებული თანხა, მაგალითად $700.
+  // {price} არის ფორმატირებული თანხა, მაგალითად $700 ან 1,800₾. `fromYearly` და `perYear` წლიური გადასახადისთვისაა.
   prices: {
     from: "{price}-დან",
-    fromMonthly: "{price}-დან/თვე",
-    perMonth: "/თვე",
+    fromYearly: "{price}-დან/წელი",
+    perYear: "/წელი",
   },
 
   notFound: {

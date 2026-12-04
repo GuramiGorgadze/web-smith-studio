@@ -8,12 +8,11 @@ import {
 } from "@/components/ui";
 import { useContent, useI18n } from "@/i18n/I18nContext";
 import { FEATURES, SITE_TYPES } from "@/lib/estimator";
-import { formatUSD } from "@/lib/format";
 import styles from "./EstimateInfoDialog.module.scss";
 
 /** Explains, from the same data the estimator uses, how an estimate is put together. */
 export function EstimateInfoDialog({ trigger }) {
-  const { count, ui } = useI18n();
+  const { count, ui, price } = useI18n();
   const { sections, estimator: words } = useContent();
   const text = sections.estimatorTool.info;
 
@@ -35,7 +34,7 @@ export function EstimateInfoDialog({ trigger }) {
                   {words.types[type.id].label}
                   <span className={styles.sub}>{count(text.included, type.pagesIncluded)}</span>
                 </span>
-                <span className={styles.price}>{formatUSD(type.base)}</span>
+                <span className={styles.price}>{price(type.base, type.gel)}</span>
               </li>
             ))}
           </ul>
@@ -47,7 +46,7 @@ export function EstimateInfoDialog({ trigger }) {
             {FEATURES.map((feature) => (
               <li key={feature.id} className={styles.row}>
                 <span>{words.features[feature.id].label}</span>
-                <span className={styles.price}>+{formatUSD(feature.price)}</span>
+                <span className={styles.price}>+{price(feature.price, feature.gel)}</span>
               </li>
             ))}
           </ul>

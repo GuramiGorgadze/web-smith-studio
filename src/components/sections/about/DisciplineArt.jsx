@@ -3,7 +3,7 @@ import { cn } from "@/lib/cn";
 import styles from "./DisciplineArt.module.scss";
 
 // Small drawings for the four disciplines on the About page, in the order they are listed in
-// src/content/<language>/values.js: strategy, design, engineering, care. A fifth discipline gets no drawing.
+// src/content/<language>/values.js: strategy, design, engineering, hosting. A fifth discipline gets no drawing.
 
 /** Strategy: a sitemap, the home page branching into the pages under it. */
 function StrategyArt({ g }) {
@@ -54,7 +54,7 @@ function EngineeringArt({ g }) {
   );
 }
 
-/** Care: a steady pulse, checked and healthy. */
+/** Hosting: a steady pulse, the site up and healthy. */
 function CareArt({ g }) {
   return (
     <>

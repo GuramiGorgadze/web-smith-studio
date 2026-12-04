@@ -17,7 +17,7 @@ export function buildMailtoHref(inquiry, mail) {
     `${mail.lines.projectType}: ${inquiry.projectType}`,
     `${mail.lines.budget}: ${inquiry.budget}`,
     `${mail.lines.timeline}: ${inquiry.timeline}`,
-    `${mail.lines.care}: ${inquiry.careInterest}`,
+    `${mail.lines.hosting}: ${inquiry.hostingInterest}`,
     inquiry.estimate ? `${mail.lines.estimate}: ${inquiry.estimate}` : null,
     "",
     inquiry.message,

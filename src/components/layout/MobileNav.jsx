@@ -2,6 +2,7 @@ import { ArrowRight, Menu } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { Logo } from "@/components/brand/Logo";
+import { CurrencySwitch } from "@/components/layout/CurrencySwitch";
 // Georgian is switched off for now (src/i18n/locales.js), so there is no language switch.
 // import { LanguageSwitch } from "@/components/layout/LanguageSwitch";
 import { ThemeSegmented } from "@/components/layout/ThemeToggle";
@@ -78,6 +79,7 @@ export function MobileNav() {
         <div className={styles.footer}>
           <div className={styles.preferences}>
             {/* <LanguageSwitch variant="segmented" /> */}
+            <CurrencySwitch variant="full" />
             <div className={styles.theme}>
               <ThemeSegmented />
             </div>

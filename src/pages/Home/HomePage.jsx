@@ -18,7 +18,7 @@ export default function HomePage() {
 
   return (
     <>
-      <Seo path="/" jsonLd={[organizationJsonLd(i18n), faqJsonLd(i18n.content.faqs.items)]} />
+      <Seo path="/" jsonLd={[organizationJsonLd(i18n), faqJsonLd(i18n, i18n.content.faqs.items)]} />
       <Hero />
       <StatsStrip />
       <TechMarquee />

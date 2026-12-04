@@ -1,14 +1,12 @@
-// Starting prices in USD. Keep these in step with src/lib/estimator.js (the tests check that `from` is the base price
-// of the estimator type named in `type`). Shown in the packages section of the home page.
-// `id`, `from`, `care`, `type` and `featured` are the same in every language; the rest is words.
+// The packages shown in the packages section of the home page. A package's price is the starting price of the
+// estimator's site type named in `type` (src/lib/estimator.js), in the visitor's currency, so there is no price to
+// keep in step here. `id`, `type` and `featured` are the same in every language; the rest is words.
 
 export const pricingTiers = [
   {
     id: "launch",
     name: "Launch",
     tagline: "One focused page that turns visitors into inquiries.",
-    from: 300,
-    care: 25,
     cta: "Start with Launch",
     type: "landing",
     featured: false,
@@ -24,8 +22,6 @@ export const pricingTiers = [
     id: "business",
     name: "Business",
     tagline: "A complete website for a business or organization.",
-    from: 700,
-    care: 40,
     cta: "Start with Business",
     type: "business",
     featured: true,
@@ -40,8 +36,9 @@ export const pricingTiers = [
   },
 ];
 
-export const carePlanNote =
-  "Care plans cover hosting, security updates, daily backups, uptime monitoring and small content changes.";
+// Under the "Add domain and hosting" switch. {hostingPrice} is filled in the visitor's currency.
+export const hostingNote =
+  "We register your domain in your name and host the site on fast, secure hosting, for {hostingPrice} a year.";
 
 // Shown on the pricing page under "How pricing works". These are sample terms: edit them to match how you really work.
 export const pricingPrinciples = [
@@ -58,6 +55,6 @@ export const pricingPrinciples = [
   {
     icon: "key",
     title: "No lock-in, ever",
-    body: "Everything is in your name and care plans run month to month. You stay because the service is good, not because you are stuck.",
+    body: "Everything is in your name, from the code to the domain. You stay because the service is good, not because you are stuck.",
   },
 ];

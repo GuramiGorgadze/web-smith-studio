@@ -35,5 +35,5 @@ export const disciplines = [
   { title: "Strategy", body: "Goals, audience, sitemap and messaging, so the design has a job to do." },
   { title: "Design", body: "Brand-aware interfaces, responsive layouts and a polished design system." },
   { title: "Engineering", body: "Clean, tested, modern code built to stay fast and easy to change." },
-  { title: "Care", body: "Hosting, monitoring, updates and improvements long after launch day." },
+  { title: "Hosting", body: "Your domain and hosting, set up in your name and kept running after launch day." },
 ];

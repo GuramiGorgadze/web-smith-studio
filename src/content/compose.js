@@ -25,7 +25,7 @@ export function composeContent(locale, m, facts) {
     projects: { categories: m.projects.projectCategories, items: m.projects.projects },
     pricing: {
       tiers: m.pricing.pricingTiers,
-      carePlanNote: m.pricing.carePlanNote,
+      hostingNote: m.pricing.hostingNote,
       principles: m.pricing.pricingPrinciples,
     },
     faqs: { items: m.faqs.faqs, aside: m.faqs.faqAside },

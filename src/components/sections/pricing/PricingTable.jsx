@@ -4,7 +4,7 @@ import { Reveal } from "@/components/common/Reveal";
 import { Icon } from "@/components/icons/Icon";
 import { PricingCard } from "@/components/sections/pricing/PricingCard";
 import { Label, Switch } from "@/components/ui";
-import { useContent } from "@/i18n/I18nContext";
+import { useContent, useI18n } from "@/i18n/I18nContext";
 import { Link } from "@/i18n/Link";
 import { Rich } from "@/i18n/Rich";
 import { cn } from "@/lib/cn";
@@ -38,24 +38,25 @@ function IncludedPanel() {
 }
 
 /**
- * The packages plus a switch that shows the optional monthly care plan on every card.
+ * The packages plus a switch that adds the optional domain and hosting to every card (and to the contact form).
  * `estimatorTo` is where the footnote link goes; pages that contain the estimator pass "#estimator".
  * `showIncluded` adds a column listing what every package includes: with only two packages the row would
  * otherwise leave a wide empty margin on both sides. Pages that show the full "included" section leave it off.
  */
 export function PricingTable({ estimatorTo = "/#estimator", showIncluded = false }) {
-  const { pricing, sections } = useContent();
+  const { t, content } = useI18n();
+  const { pricing, sections } = content;
   const text = sections.pricingTable;
-  const [withCare, setWithCare] = useState(false);
+  const [withHosting, setWithHosting] = useState(false);
   const tiers = pricing.tiers.length;
 
   return (
     <div className={styles.wrap}>
       <div className={styles.toggle}>
-        <Switch id="pricing-care" checked={withCare} onCheckedChange={setWithCare} />
-        <Label htmlFor="pricing-care" className={styles.toggleLabel}>
-          <span className={styles.toggleTitle}>{text.careTitle}</span>
-          <span className={styles.toggleNote}>{pricing.carePlanNote}</span>
+        <Switch id="pricing-hosting" checked={withHosting} onCheckedChange={setWithHosting} />
+        <Label htmlFor="pricing-hosting" className={styles.toggleLabel}>
+          <span className={styles.toggleTitle}>{text.hostingTitle}</span>
+          <span className={styles.toggleNote}>{t(pricing.hostingNote)}</span>
         </Label>
       </div>
 
@@ -66,7 +67,7 @@ export function PricingTable({ estimatorTo = "/#estimator", showIncluded = false
         <ul className={styles.grid}>
           {pricing.tiers.map((tier, index) => (
             <Reveal as="li" key={tier.id} delay={index * 90} className={styles.cell}>
-              <PricingCard tier={tier} withCare={withCare} />
+              <PricingCard tier={tier} withHosting={withHosting} />
             </Reveal>
           ))}
         </ul>

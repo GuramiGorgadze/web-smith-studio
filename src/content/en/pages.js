@@ -6,7 +6,7 @@ export const pages = {
   services: {
     seoTitle: "Services",
     seoDescription:
-      "Landing pages, business and organization websites, redesigns, SEO and care plans from Web Smith Studio. Custom design, fixed quotes and full ownership.",
+      "Landing pages, business and organization websites, redesigns, SEO, and domains and hosting from Web Smith Studio. Custom design, fixed quotes and full ownership.",
     eyebrow: "what we build",
     titleLead: "Landing pages and websites",
     titleHighlight: "built to earn their keep.",
@@ -43,7 +43,7 @@ export const pages = {
   pricing: {
     seoTitle: "Pricing",
     seoDescription:
-      "Clear website packages from Web Smith Studio: landing pages from $300 and business and organization websites from $700. Fixed, written quotes.",
+      "Clear website packages from Web Smith Studio: landing pages from {landingPrice} and business and organization websites from {businessPrice}. Fixed, written quotes.",
     eyebrow: "pricing",
     titleLead: "Fair prices.",
     titleHighlight: "No surprise invoices.",

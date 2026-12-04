@@ -6,7 +6,7 @@ import styles from "./GrowthScreen.module.scss";
 
 const linePath = "M0 78 C 22 74, 34 52, 58 56 S 96 80, 120 46 S 168 26, 196 30 S 232 12, 260 8";
 
-/** Step 6: a sample insights dashboard with a monthly recommendation. */
+/** Step 6: a sample insights dashboard with a suggested next step. */
 export function GrowthScreen() {
   const text = useContent().process.screens.growth;
 

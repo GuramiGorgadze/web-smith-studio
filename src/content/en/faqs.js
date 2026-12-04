@@ -1,9 +1,11 @@
+// Answers may quote prices with marks: {landingPrice}, {businessPrice}, {hostingPrice} (one per site type and add-on in
+// src/lib/estimator.js). They are filled in the currency the visitor picked, so never write a price here by hand.
 export const faqs = [
   {
     id: "cost",
     question: "How much does a website cost?",
     answer:
-      "A landing page starts around $300 and a full business or organization website around $700. Your exact price depends on the number of pages and the features you add, such as a content editor, a blog or more languages. After a free call you receive a fixed, written quote, and the live estimator on this page gives you a realistic range in the meantime.",
+      "A landing page starts around {landingPrice} and a full business or organization website around {businessPrice}. Your exact price depends on the number of pages and the features you add, such as a content editor, a blog or more languages. If you want us to handle your domain and hosting, that is {hostingPrice} a year. After a free call you receive a fixed, written quote, and the live estimator on this page gives you a realistic range in the meantime.",
   },
   {
     id: "time",
@@ -27,13 +29,13 @@ export const faqs = [
     id: "edit",
     question: "Can I edit the site myself afterwards?",
     answer:
-      "If you add the content editor, yes. You can change text, images, prices and blog posts from a friendly dashboard and we will walk you through it in a short training session. Prefer not to? Our care plans include small content changes.",
+      "If you add the content editor, yes. You can change text, images, prices and blog posts from a friendly dashboard and we will walk you through it in a short training session. Prefer not to? Send us the changes and we will make them for you.",
   },
   {
     id: "hosting",
     question: "Do you handle domains and hosting?",
     answer:
-      "We set up fast, secure hosting and connect your domain, always registered in your name. A care plan then keeps it updated, backed up and monitored so you never have to think about it.",
+      "Yes, if you want us to. For {hostingPrice} a year we register your domain in your name, host the site on fast, secure hosting and connect everything. Prefer a provider you already use? We set the site up there instead.",
   },
   {
     id: "global",
@@ -45,7 +47,7 @@ export const faqs = [
     id: "after",
     question: "What happens after launch?",
     answer:
-      "Every project includes a period of post-launch support for fixes. After that, an optional care plan or one-off changes keep things moving, and a quarterly review shows what your analytics say about the next best improvement.",
+      "Every project includes a period of post-launch support for fixes. After that, we make changes whenever you need them, with the price agreed before we start.",
   },
 ];
 

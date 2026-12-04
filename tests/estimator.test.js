@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { createI18n } from "../src/i18n/createI18n.js";
 import { createRouting } from "../src/i18n/locales.js";
+import { CURRENCIES, GEL_PER_USD, convert, formatMoney } from "../src/lib/currency.js";
 import {
   DEFAULT_ESTIMATE_INPUT,
   FEATURES,
@@ -11,7 +12,10 @@ import {
   describeEstimate,
   estimateProject,
   estimateToSearchParams,
+  featurePrice,
+  priceVars,
   searchParamsToEstimate,
+  typePrice,
 } from "../src/lib/estimator.js";
 import { CONTENT_LOCALES, GEORGIAN, loadLocale } from "./helpers/content.js";
 
@@ -54,9 +58,29 @@ describe("estimateProject", () => {
     assert.deepEqual([business.low, business.high], [850, 1100]);
   });
 
-  it("offers only landing pages and business websites, and no online booking", () => {
+  it("prices the same projects in lari from the lari prices", () => {
+    const landing = estimateProject({ type: "landing", pages: 1, features: [] }, "GEL");
+    assert.deepEqual([landing.low, landing.high], [750, 950]);
+    const business = estimateProject(DEFAULT_ESTIMATE_INPUT, "GEL");
+    assert.deepEqual([business.low, business.high], [2250, 2850]);
+    assert.deepEqual(
+      [business.weeksLow, business.weeksHigh],
+      [estimateProject(DEFAULT_ESTIMATE_INPUT).weeksLow, estimateProject(DEFAULT_ESTIMATE_INPUT).weeksHigh],
+      "the currency changes the price, never the time",
+    );
+  });
+
+  it("offers only landing pages and business websites, no online booking, and domain and hosting as an add-on", () => {
     assert.deepEqual(SITE_TYPES.map((type) => type.id), ["landing", "business"]);
-    assert.deepEqual(FEATURES.map((feature) => feature.id), ["cms", "blog", "multilingual", "copywriting", "analytics"]);
+    assert.deepEqual(FEATURES.map((feature) => feature.id), ["cms", "blog", "multilingual", "copywriting", "analytics", "hosting"]);
+  });
+
+  it("charges 200₾ for domain and hosting, whatever the rate does", () => {
+    const hosting = FEATURES.find((feature) => feature.id === "hosting");
+    assert.equal(featurePrice(hosting, "GEL"), 200);
+    assert.equal(featurePrice(hosting, "USD"), hosting.price);
+    assert.equal(priceVars("GEL").hostingPrice, "200₾");
+    assert.equal(priceVars("USD").hostingPrice, `$${hosting.price}`);
   });
 
   it("keeps the budget split in four parts that the content names", () => {
@@ -75,7 +99,41 @@ describe("estimateProject", () => {
       const expected = type.base + extraPages * type.perExtraPage + features.reduce((sum, feature) => sum + feature.price, 0);
       const total = estimateProject(input).breakdown.reduce((sum, part) => sum + part.value, 0);
       assert.ok(Math.abs(total - expected) < 0.001, `${JSON.stringify(input)}: ${total} instead of ${expected}`);
+
+      // In lari, the same sum of the lari prices.
+      const lari =
+        typePrice(type, "GEL") +
+        extraPages * convert(type.perExtraPage, "GEL") +
+        features.reduce((sum, feature) => sum + featurePrice(feature, "GEL"), 0);
+      const lariTotal = estimateProject(input, "GEL").breakdown.reduce((sum, part) => sum + part.value, 0);
+      assert.ok(Math.abs(lariTotal - lari) < 0.001, `${JSON.stringify(input)} in lari: ${lariTotal} instead of ${lari}`);
     }
+  });
+});
+
+describe("prices in dollars and lari", () => {
+  it("offers dollars first, then lari", () => {
+    assert.deepEqual([...CURRENCIES], ["USD", "GEL"]);
+  });
+
+  it("keeps dollar prices as written and rounds lari to a friendly amount", () => {
+    assert.equal(convert(300, "USD"), 300);
+    assert.equal(convert(300, "GEL"), 800);
+    assert.equal(convert(700, "GEL"), 1800);
+    assert.equal(convert(40, "GEL"), 100);
+    assert.equal(convert(0, "GEL"), 0);
+    assert.equal(convert(75, "GEL", 200), 200, "a fixed lari price wins");
+    for (const usd of [10, 25, 40, 50, 75, 120, 150, 200, 300, 550, 700, 1234]) {
+      const gel = convert(usd, "GEL");
+      assert.equal(gel % (gel < 300 ? 10 : 50), 0, `${usd} dollars: ${gel} lari is a round amount`);
+      assert.ok(Math.abs(gel - usd * GEL_PER_USD) <= 25, `${usd} dollars: ${gel} lari is close to the rate`);
+    }
+  });
+
+  it("writes dollars before the number and lari after it", () => {
+    assert.equal(formatMoney(1800, "USD"), "$1,800");
+    assert.equal(formatMoney(1800, "GEL"), "1,800₾");
+    assert.equal(formatMoney(799.6, "GEL"), "800₾");
   });
 });
 
@@ -112,6 +170,15 @@ describe("the words of the estimator", () => {
 describe("describeEstimate", () => {
   const input = DEFAULT_ESTIMATE_INPUT;
   const result = estimateProject(input);
+
+  it("writes the summary in lari when the visitor picked lari", () => {
+    const lari = createI18n("en", content.en, routing, { currency: "GEL", vars: priceVars("GEL") });
+    const summary = describeEstimate(input, estimateProject(input, "GEL"), lari);
+    assert.equal(summary.range, "2,250₾ to 2,850₾");
+    assert.match(summary.text, /Indicative range 2,250₾ to 2,850₾/);
+    assert.equal(lari.t("{hostingPrice} a year"), "200₾ a year");
+    assert.equal(lari.price(700), "1,800₾");
+  });
 
   it("writes the English summary", () => {
     const summary = describeEstimate(input, result, i18n.en);

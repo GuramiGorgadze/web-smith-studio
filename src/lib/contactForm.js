@@ -8,42 +8,76 @@ export const EMPTY_CONTACT_VALUES = {
   budget: "unsure",
   timeline: "flexible",
   message: "",
-  care: false,
+  hosting: false,
   consent: false,
   website: "",
 };
 
-/** Pick the budget bracket that contains the middle of an estimated range. Ids as in contact.budgetOptions. */
-function budgetForEstimate(result) {
+/** The budget ranges to show for `currency`, in order, with "not sure yet" (which has no currency) last. */
+export function budgetOptionsFor(options, currency) {
+  return options.filter((option) => !option.currency || option.currency === currency);
+}
+
+/**
+ * The same budget range in another currency, by position: the second range in dollars becomes the second range
+ * in lari. "Not sure yet", and a range that is already in `currency`, stay as they are.
+ */
+export function budgetInCurrency(options, id, currency) {
+  const option = options.find((item) => item.id === id);
+  if (!option?.currency || option.currency === currency) return id;
+  const from = options.filter((item) => item.currency === option.currency);
+  const to = options.filter((item) => item.currency === currency);
+  return to[from.indexOf(option)]?.id ?? "unsure";
+}
+
+/** The range of `currency` that holds the middle of an estimate (which was worked out in that currency). */
+function budgetForEstimate(result, options, currency) {
   const middle = (result.low + result.high) / 2;
-  if (middle < 500) return "under-500";
-  if (middle < 1000) return "500-1k";
-  if (middle < 2000) return "1k-2k";
-  return "2k-plus";
+  const ranges = options.filter((option) => option.currency === currency);
+  const range = ranges.find((option) => typeof option.max === "number" && middle < option.max) ?? ranges.at(-1);
+  return range?.id ?? "unsure";
+}
+
+/** The budget range that the estimate in the page address falls in, in the visitor's currency, or null. */
+export function budgetFromParams(params, i18n) {
+  const estimate = searchParamsToEstimate(params, i18n.currency);
+  return estimate ? budgetForEstimate(estimate.result, i18n.content.contact.budgetOptions, i18n.currency) : null;
+}
+
+/**
+ * The estimate the page address describes, written in the visitor's language and currency, or null.
+ * Worked out again whenever the currency changes, so the attached estimate always matches the prices on screen.
+ */
+export function describeEstimateFromParams(params, i18n) {
+  const estimate = searchParamsToEstimate(params, i18n.currency);
+  return estimate ? describeEstimate(estimate.input, estimate.result, i18n) : null;
 }
 
 /**
  * Starting values for the form, taken from the page address.
  *
- * - `/contact?type=landing&care=yes`    (services and package buttons)
+ * - `/contact?type=landing&hosting=yes` (services and package buttons)
  * - `/contact?type=business&pages=6...` (the "Try it live" estimator)
  *
  * Unknown values are ignored, so a hand-edited link can never put the form in a broken state.
- * `i18n` is what useI18n() returns: the estimate summary is written in the visitor's language.
+ * `i18n` is what useI18n() returns: the estimate summary and the budget are in the visitor's language and currency.
  */
 export function getInitialContactState(params, i18n) {
-  const estimate = searchParamsToEstimate(params);
+  const { contact } = i18n.content;
+  const estimate = searchParamsToEstimate(params, i18n.currency);
   const requestedType = params.get("type");
-  const projectType = i18n.content.contact.projectTypes.some((option) => option.id === requestedType)
-    ? requestedType
-    : "unsure";
+  const projectType = contact.projectTypes.some((option) => option.id === requestedType) ? requestedType : "unsure";
 
   return {
     values: {
       ...EMPTY_CONTACT_VALUES,
       projectType,
-      budget: estimate ? budgetForEstimate(estimate.result) : "unsure",
-      care: params.get("care") === "yes",
+      budget: budgetFromParams(params, i18n) ?? "unsure",
+      // Asked for on a package card, by the domain and hosting service, or as an add-on in the estimator.
+      hosting:
+        params.get("hosting") === "yes" ||
+        projectType === "hosting" ||
+        Boolean(estimate?.input.features.includes("hosting")),
     },
     estimate: estimate ? describeEstimate(estimate.input, estimate.result, i18n) : null,
   };
@@ -70,14 +104,14 @@ export function buildInquiry(values, estimate, i18n) {
     projectType: labelOf(projectTypes, values.projectType),
     budget: labelOf(budgetOptions, values.budget),
     timeline: labelOf(timelineOptions, values.timeline),
-    careInterest: values.care ? mail.careYes : mail.careNo,
+    hostingInterest: values.hosting ? mail.hostingYes : mail.hostingNo,
     estimate: estimate?.text ?? "",
     message: values.message,
     ids: {
       projectType: values.projectType,
       budget: values.budget,
       timeline: values.timeline,
-      care: values.care,
+      hosting: values.hosting,
     },
     locale: i18n.locale,
   };

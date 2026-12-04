@@ -1,5 +1,7 @@
-// `slug`, `icon`, `from`, `recurring` and `contactType` are the same in every language; the rest is words.
-// `recurring: "monthly"` means the price is per month. Keep the `from` prices in step with src/lib/estimator.js.
+// `slug`, `icon`, `from`, `gel`, `recurring` and `contactType` are the same in every language; the rest is words.
+// `from` is the starting price in US dollars (the lari price is worked out from it, see src/lib/currency.js), and `gel`
+// fixes the lari price instead. `recurring: "yearly"` means the price is per year. Keep the prices of landing pages,
+// business websites and domain and hosting in step with src/lib/estimator.js (the tests check).
 
 export const services = [
   {
@@ -75,22 +77,23 @@ export const services = [
     contactType: "seo",
   },
   {
-    slug: "care-plans",
-    icon: "lifebuoy",
-    eyebrow: "after launch",
-    title: "Care and growth plans",
-    summary: "Hosting, updates, backups and monthly improvements, handled for you.",
+    slug: "domain-hosting",
+    icon: "globe",
+    eyebrow: "online, in your name",
+    title: "Domain and hosting",
+    summary: "Your domain registered and your site hosted for a year, set up and connected by us.",
     description:
-      "A small monthly plan that keeps your site secure, fast and current: uptime monitoring, software updates, backups, content changes and a monthly improvement based on real analytics.",
+      "We register your domain in your name, put the site on fast, secure hosting with HTTPS and connect everything, so it is online the day it launches. Add it to any website we build, or to a site you already have.",
     bullets: [
-      "Uptime and security monitoring",
-      "Updates and daily backups",
-      "Small content changes included",
-      "Quarterly growth review",
+      "Domain registered in your name",
+      "Fast, secure hosting with HTTPS",
+      "Set up and connected for you",
+      "A reminder before every renewal",
     ],
-    idealFor: "Anyone who would rather run their business than their website.",
-    from: 25,
-    recurring: "monthly",
-    contactType: "care",
+    idealFor: "New sites, and anyone who would rather not deal with registrars and servers.",
+    from: 75,
+    gel: 200,
+    recurring: "yearly",
+    contactType: "hosting",
   },
 ];

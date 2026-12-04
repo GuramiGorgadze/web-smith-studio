@@ -31,7 +31,7 @@ export function createContactSchema(contact) {
     budget: z.enum(ids(contact.budgetOptions), message.budget),
     timeline: z.enum(ids(contact.timelineOptions), message.timeline),
     message: z.string().trim().min(20, message.messageTooShort).max(4000, message.messageTooLong),
-    care: z.boolean(),
+    hosting: z.boolean(),
     consent: z.boolean().refine((value) => value === true, message.consent),
     // Honeypot: real visitors never see this field, so any value means a bot filled it in.
     website: z.string().max(200),

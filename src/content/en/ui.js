@@ -41,15 +41,24 @@ export const ui = {
     label: "Language",
   },
 
+  // The currency switch. The symbols and codes ($ USD, ₾ GEL) are in src/lib/currency.js.
+  currency: {
+    label: "Currency",
+    names: {
+      USD: "US dollars",
+      GEL: "Georgian lari",
+    },
+  },
+
   footer: {
     copyright: "© {year} {name}. All rights reserved.",
   },
 
-  // {price} is a formatted amount such as $700.
+  // {price} is a formatted amount such as $700 or 1,800₾. `fromYearly` and `perYear` are for prices paid every year.
   prices: {
     from: "from {price}",
-    fromMonthly: "from {price}/mo",
-    perMonth: "/mo",
+    fromYearly: "from {price}/yr",
+    perYear: "/yr",
   },
 
   notFound: {

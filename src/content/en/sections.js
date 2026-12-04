@@ -97,9 +97,9 @@ export const sections = {
   },
 
   pricingTable: {
-    careTitle: "Add a monthly care plan",
+    hostingTitle: "Add domain and hosting",
     footnote:
-      "Prices are starting points in US dollars. Your fixed quote depends on pages, features and timing. Want to see a range first? <estimator>Try the live estimator</estimator>.",
+      "Prices are starting points. Your fixed quote depends on pages and features. Want to see a range first? <estimator>Try the live estimator</estimator>.",
   },
 
   // Words around the price on a package card. `fromBefore` and `fromAfter` are two halves of "from $300":
@@ -108,9 +108,9 @@ export const sections = {
     fromBefore: "from",
     fromAfter: "",
     oneTime: "one-time",
-    careIncluded: "Care plan included",
-    careOptional: "Optional care plan",
-    carePerMonth: "{price} per month after launch",
+    hostingIncluded: "Domain and hosting included",
+    hostingOptional: "Domain and hosting, optional",
+    hostingPerYear: "{hostingPrice} a year",
   },
 
   pricingPrinciples: {
@@ -178,7 +178,7 @@ export const sections = {
 
   disciplines: {
     eyebrow: "what we bring",
-    title: "Strategy, design, engineering and care. Under one roof.",
+    title: "Strategy, design, engineering and hosting. Under one roof.",
     description:
       "One small team means no hand-offs, no finger-pointing and one person who always knows the full picture of your project.",
     cta: "Explore our services",

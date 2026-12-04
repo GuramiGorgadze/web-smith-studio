@@ -5,7 +5,7 @@
 export const legalDocuments = {
   privacy: {
     title: "Privacy Policy",
-    updated: "November 2026",
+    updated: "December 2026",
     intro:
       "This page explains what information Web Smith Studio collects through this website and how it is used. We keep it short because we collect very little.",
     sections: [
@@ -28,7 +28,7 @@ export const legalDocuments = {
         id: "cookies-and-local-storage",
         heading: "Cookies and local storage",
         body: [
-          "This website does not set tracking cookies. It stores two preferences in your browser's local storage: your chosen color theme (light, dark or system) and, if you use the language switch, your chosen language.",
+          "This website does not set tracking cookies. It stores a few preferences in your browser's local storage: your chosen color theme (light, dark or system), the currency you see prices in (US dollars or Georgian lari) and, if you use the language switch, your chosen language.",
         ],
       },
       {

@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowRight } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import {
@@ -20,7 +20,15 @@ import {
 import { useI18n } from "@/i18n/I18nContext";
 import { Link } from "@/i18n/Link";
 import { Rich } from "@/i18n/Rich";
-import { buildInquiry, EMPTY_CONTACT_VALUES, getInitialContactState } from "@/lib/contactForm";
+import {
+  budgetFromParams,
+  budgetInCurrency,
+  budgetOptionsFor,
+  buildInquiry,
+  describeEstimateFromParams,
+  EMPTY_CONTACT_VALUES,
+  getInitialContactState,
+} from "@/lib/contactForm";
 import { createContactSchema } from "@/lib/contactSchema";
 import { describeSubmitError, submitInquiry } from "@/lib/submitInquiry";
 import { ContactSuccess } from "./ContactSuccess";
@@ -31,21 +39,26 @@ import styles from "./ContactForm.module.scss";
 /**
  * The project inquiry form.
  *
- * It starts from whatever the page address says (`searchParams`): a service or pricing button can
- * preselect the project type and care plan, and the "Try it live" estimator can attach its numbers.
+ * It starts from whatever the page address says (`searchParams`): a service or package button can
+ * preselect the project type and domain and hosting, and the "Try it live" estimator can attach its numbers.
+ * Prices follow the currency switch: the attached estimate and the budget ranges change with it.
  * Mount it with a `key` so a new address starts a fresh form.
  */
 export function ContactForm({ searchParams }) {
   const i18n = useI18n();
-  const { ui, content } = i18n;
+  const { ui, content, currency, t } = i18n;
   const { form: text, errors: errorText, projectTypes, budgetOptions, timelineOptions } = content.contact;
 
   const [initial] = useState(() => getInitialContactState(searchParams, i18n));
+  // Worked out again in the new currency when the visitor switches it.
+  const attachedEstimate = useMemo(() => describeEstimateFromParams(searchParams, i18n), [searchParams, i18n]);
   // "none" = no estimate in the address, otherwise the visitor can include or remove it.
   const [estimateState, setEstimateState] = useState(initial.estimate ? "included" : "none");
   const [sent, setSent] = useState(null);
   const [submitError, setSubmitError] = useState("");
   const restartedRef = useRef(false);
+  // Whether the visitor picked a budget range themselves (rather than taking the one the estimate suggested).
+  const budgetChosenRef = useRef(false);
 
   const {
     register,
@@ -53,12 +66,23 @@ export function ContactForm({ searchParams }) {
     handleSubmit,
     reset,
     setFocus,
+    getValues,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(createContactSchema(content.contact)),
     defaultValues: initial.values,
     mode: "onTouched",
   });
+
+  // A new currency shows other budget ranges. A range the estimate suggested is suggested again from the estimate
+  // in the new currency; a range the visitor chose moves to the matching range (the second stays the second).
+  useEffect(() => {
+    const budget = getValues("budget");
+    const suggested = !budgetChosenRef.current && estimateState !== "none" ? budgetFromParams(searchParams, i18n) : null;
+    const next = suggested ?? budgetInCurrency(budgetOptions, budget, currency);
+    if (next !== budget) setValue("budget", next);
+  }, [currency, budgetOptions, estimateState, searchParams, i18n, getValues, setValue]);
 
   // After "Send another message" the form comes back: put the cursor in the first field.
   useEffect(() => {
@@ -78,7 +102,7 @@ export function ContactForm({ searchParams }) {
     }
 
     try {
-      const estimate = estimateState === "included" ? initial.estimate : null;
+      const estimate = estimateState === "included" ? attachedEstimate : null;
       const outcome = await submitInquiry(buildInquiry(values, estimate, i18n), content.contact.mail);
       setSent({ ...outcome, name: values.name, email: values.email });
     } catch (error) {
@@ -92,6 +116,7 @@ export function ContactForm({ searchParams }) {
   const startAgain = () => {
     reset(EMPTY_CONTACT_VALUES);
     setEstimateState("none");
+    budgetChosenRef.current = false;
     restartedRef.current = true;
     setSent(null);
   };
@@ -104,7 +129,7 @@ export function ContactForm({ searchParams }) {
     <form className={styles.form} onSubmit={onSubmit} noValidate aria-label={text.aria}>
       {estimateState === "none" ? null : (
         <EstimateAttachment
-          estimate={initial.estimate}
+          estimate={attachedEstimate}
           included={estimateState === "included"}
           onToggle={() => setEstimateState((state) => (state === "included" ? "removed" : "included"))}
         />
@@ -197,12 +222,18 @@ export function ContactForm({ searchParams }) {
               name="budget"
               control={control}
               render={({ field }) => (
-                <Select value={field.value} onValueChange={field.onChange}>
+                <Select
+                  value={field.value}
+                  onValueChange={(value) => {
+                    budgetChosenRef.current = true;
+                    field.onChange(value);
+                  }}
+                >
                   <SelectTrigger {...a11y} ref={field.ref} onBlur={field.onBlur}>
                     <SelectValue placeholder={text.budget.placeholder} />
                   </SelectTrigger>
                   <SelectContent>
-                    {budgetOptions.map((option) => (
+                    {budgetOptionsFor(budgetOptions, currency).map((option) => (
                       <SelectItem key={option.id} value={option.id}>
                         {option.label}
                       </SelectItem>
@@ -252,11 +283,11 @@ export function ContactForm({ searchParams }) {
 
         <div className={styles.check}>
           <Controller
-            name="care"
+            name="hosting"
             control={control}
             render={({ field }) => (
               <Checkbox
-                id="contact-care"
+                id="contact-hosting"
                 name={field.name}
                 ref={field.ref}
                 checked={field.value}
@@ -265,9 +296,9 @@ export function ContactForm({ searchParams }) {
               />
             )}
           />
-          <Label htmlFor="contact-care" className={styles.checkLabel}>
-            <span>{text.care.label}</span>
-            <span className={styles.checkHint}>{text.care.hint}</span>
+          <Label htmlFor="contact-hosting" className={styles.checkLabel}>
+            <span>{text.hosting.label}</span>
+            <span className={styles.checkHint}>{t(text.hosting.hint)}</span>
           </Label>
         </div>
       </fieldset>

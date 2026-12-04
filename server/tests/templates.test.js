@@ -144,7 +144,9 @@ describe("option labels and messages", () => {
   });
 
   it("finds labels by id and ignores unknown or inherited ids", () => {
-    assert.equal(labelFor("budget", "500-1k", "en"), "$500 to $1,000");
+    assert.equal(labelFor("budget", "usd-500-1000", "en"), "$500 to $1,000");
+    assert.equal(labelFor("budget", "gel-1500-3000", "en"), "1,500₾ to 3,000₾");
+    assert.equal(labelFor("budget", "gel-under-1500", "ka"), "1,500₾-ზე ნაკლები");
     assert.equal(labelFor("timeline", "asap", "ka"), "რაც შეიძლება მალე");
     assert.equal(labelFor("budget", "nope", "en"), undefined);
     assert.equal(labelFor("budget", "constructor", "en"), undefined);
@@ -236,7 +238,7 @@ describe("studio notification", () => {
       "Business website",
       "$500 to $1,000",
       "As soon as possible",
-      "Yes, please tell me about care plans",
+      "Yes, I also need a domain and hosting",
       "Indicative range $850 to $1,050",
       "Could we have a call this week?",
       "Reply by email",
@@ -267,7 +269,7 @@ describe("studio notification", () => {
   });
 
   it("uses the studio's own wording for known option ids instead of what the form sent", () => {
-    const { html } = notification("estimateEn", { projectType: "A label from somewhere else", ids: { projectType: "redesign", budget: "2k-plus", timeline: "flexible", care: false } });
+    const { html } = notification("estimateEn", { projectType: "A label from somewhere else", ids: { projectType: "redesign", budget: "usd-2000-plus", timeline: "flexible", hosting: false } });
     assert.ok(html.includes("Redesign or migration"));
     assert.ok(html.includes("$2,000 or more"));
     assert.ok(html.includes("Not right now"));

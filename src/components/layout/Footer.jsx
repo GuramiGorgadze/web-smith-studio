@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { Container } from "@/components/common/Container";
+import { CurrencySwitch } from "@/components/layout/CurrencySwitch";
 // Georgian is switched off for now (src/i18n/locales.js), so there is no language switch.
 // import { LanguageSwitch } from "@/components/layout/LanguageSwitch";
 import { Badge } from "@/components/ui";
@@ -46,6 +47,7 @@ export function Footer() {
               {site.availability}
             </Badge>
             {/* <LanguageSwitch variant="segmented" className={styles.language} /> */}
+            <CurrencySwitch variant="full" className={styles.language} />
           </div>
 
           <nav className={styles.columns} aria-label={ui.nav.footer}>

@@ -3,7 +3,6 @@ import { EstimateResult } from "@/components/sections/home/estimator/EstimateRes
 import { Label, Slider, Switch, ToggleGroup, ToggleGroupItem } from "@/components/ui";
 import { useContent, useI18n } from "@/i18n/I18nContext";
 import { clampPages, DEFAULT_ESTIMATE_INPUT, estimateProject, FEATURES, getSiteType, SITE_TYPES } from "@/lib/estimator";
-import { formatUSD } from "@/lib/format";
 import styles from "./ProjectEstimator.module.scss";
 
 /**
@@ -12,13 +11,13 @@ import styles from "./ProjectEstimator.module.scss";
  * src/content/<language>/ (sections.estimatorTool and estimator).
  */
 export function ProjectEstimator({ initial = DEFAULT_ESTIMATE_INPUT, packagesTo }) {
-  const { t, count } = useI18n();
+  const { t, count, price, currency } = useI18n();
   const { sections, estimator: words } = useContent();
   const text = sections.estimatorTool;
 
   const [input, setInput] = useState(initial);
   const type = getSiteType(input.type);
-  const result = useMemo(() => estimateProject(input), [input]);
+  const result = useMemo(() => estimateProject(input, currency), [input, currency]);
   const fixedPages = type.minPages === type.maxPages;
 
   const setType = (value) => {
@@ -72,7 +71,7 @@ export function ProjectEstimator({ initial = DEFAULT_ESTIMATE_INPUT, packagesTo 
           <p className={styles.help}>
             {fixedPages
               ? text.singlePage
-              : t(text.pagesIncluded, { included: type.pagesIncluded, price: formatUSD(type.perExtraPage) })}
+              : t(text.pagesIncluded, { included: type.pagesIncluded, price: price(type.perExtraPage) })}
           </p>
         </fieldset>
 
@@ -95,7 +94,7 @@ export function ProjectEstimator({ initial = DEFAULT_ESTIMATE_INPUT, packagesTo 
                     <span className={styles.featureName}>{label.label}</span>
                     <span className={styles.featureHint}>{label.hint}</span>
                   </Label>
-                  <span className={styles.featurePrice}>+{formatUSD(feature.price)}</span>
+                  <span className={styles.featurePrice}>+{price(feature.price, feature.gel)}</span>
                 </li>
               );
             })}

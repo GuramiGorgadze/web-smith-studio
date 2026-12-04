@@ -25,15 +25,18 @@ export function organizationJsonLd(i18n) {
   };
 }
 
-/** Question and answer pairs, for example `content.faqs.items`. */
-export function faqJsonLd(items) {
+/**
+ * Question and answer pairs, for example `content.faqs.items`. Marks such as {landingPrice} are filled with
+ * i18n.t, so search engines read the same prices the visitor sees.
+ */
+export function faqJsonLd(i18n, items) {
   return {
     "@context": CONTEXT,
     "@type": "FAQPage",
     mainEntity: items.map((item) => ({
       "@type": "Question",
-      name: item.question,
-      acceptedAnswer: { "@type": "Answer", text: item.answer },
+      name: i18n.t(item.question),
+      acceptedAnswer: { "@type": "Answer", text: i18n.t(item.answer) },
     })),
   };
 }

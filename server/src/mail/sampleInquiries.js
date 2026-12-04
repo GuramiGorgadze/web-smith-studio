@@ -10,11 +10,11 @@ export const sampleInquiries = {
     projectType: "Business website",
     budget: "$500 to $1,000",
     timeline: "As soon as possible",
-    careInterest: "Yes, please tell me about care plans",
+    hostingInterest: "Yes, I also need a domain and hosting",
     estimate: "Business website, 5 pages. Content editor (CMS), Analytics and tracking. Indicative range $850 to $1,050, about 4 to 5 weeks.",
     message:
       "Hi! We run a small café in Batumi and our current site is a single outdated page. We would like a clean website with our menu, opening hours, a map and a few photos of the place.\n\nWe plan to open a second location in January, so we would like to launch before the end of December if possible.\n\nCould we have a call this week?",
-    ids: { projectType: "business", budget: "500-1k", timeline: "asap", care: true },
+    ids: { projectType: "business", budget: "usd-500-1000", timeline: "asap", hosting: true },
     locale: "en",
   },
 
@@ -26,26 +26,26 @@ export const sampleInquiries = {
     projectType: "Landing page",
     budget: "Under $500",
     timeline: "I am flexible",
-    careInterest: "Not right now",
+    hostingInterest: "Not right now",
     estimate: "",
     message: "I need a one-page site to collect sign-ups for my online yoga classes. Not in a hurry, I would just like to see what is possible within a small budget.",
-    ids: { projectType: "landing", budget: "under-500", timeline: "flexible", care: false },
+    ids: { projectType: "landing", budget: "usd-under-500", timeline: "flexible", hosting: false },
     locale: "en",
   },
 
-  /** An inquiry written on the Georgian version of the site. */
+  /** An inquiry written on the Georgian version of the site, with prices shown in lari. */
   georgian: {
     name: "ნინო გელაშვილი",
     email: "nino@example.ge",
     company: "ლუმენ იოგა",
     projectType: "ლენდინგ გვერდი",
-    budget: "$500-ზე ნაკლები",
+    budget: "1,500₾-ზე ნაკლები",
     timeline: "1–2 თვეში",
-    careInterest: "ახლა არა",
-    estimate: "ლენდინგ გვერდი, 1 გვერდი. დამატებითი ფუნქციების გარეშე. საორიენტაციო დიაპაზონი: $300-დან $350-მდე, დაახლოებით 2–3 კვირა.",
+    hostingInterest: "ახლა არა",
+    estimate: "ლენდინგ გვერდი, 1 გვერდი. დამატებითი ფუნქციების გარეშე. საორიენტაციო დიაპაზონი: 750₾-დან 950₾-მდე, დაახლოებით 2–3 კვირა.",
     message:
       "გამარჯობა! თბილისში იოგას სტუდიას ვხსნი და მჭირდება მარტივი, ლამაზი ლენდინგი: ინფორმაცია გაკვეთილებზე, ფასები და საკონტაქტო ფორმა. მობილურზე კარგად უნდა მუშაობდეს.\n\nშეიძლება ვისაუბროთ ამ კვირაში?",
-    ids: { projectType: "landing", budget: "under-500", timeline: "1-2-months", care: false },
+    ids: { projectType: "landing", budget: "gel-under-1500", timeline: "1-2-months", hosting: false },
     locale: "ka",
   },
 
@@ -57,7 +57,7 @@ export const sampleInquiries = {
     projectType: "Something <i>custom</i>",
     budget: "Not sure yet",
     timeline: "Whenever",
-    careInterest: "Not right now",
+    hostingInterest: "Not right now",
     estimate: "",
     message:
       "Hello <img src=x onerror=alert(1)> & \"quotes\" and 'single quotes'.\n\nA very long link: https://example.com/a/really/long/path/that/keeps/going/and/going/and/going/and/going/and/going?with=query&and=more\n\n  Indented line and some Georgian: გამარჯობა",

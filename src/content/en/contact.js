@@ -8,16 +8,22 @@ export const projectTypes = [
   { id: "business", label: "Business website" },
   { id: "redesign", label: "Redesign or migration" },
   { id: "seo", label: "SEO and speed" },
-  { id: "care", label: "Care plan" },
+  { id: "hosting", label: "Domain and hosting" },
   { id: "unsure", label: "Not sure yet" },
 ];
 
-// The estimator picks one of these from the middle of its range (src/lib/contactForm.js).
+// Budget ranges in each currency of the currency switch: the form shows the ranges of the visitor's currency.
+// `currency` and `max` (the top of the range; none for the last one) are data: the estimator picks a range from
+// them (src/lib/contactForm.js). Keep each currency's ranges in order, and the same number of them in each.
 export const budgetOptions = [
-  { id: "under-500", label: "Under $500" },
-  { id: "500-1k", label: "$500 to $1,000" },
-  { id: "1k-2k", label: "$1,000 to $2,000" },
-  { id: "2k-plus", label: "$2,000 or more" },
+  { id: "usd-under-500", currency: "USD", max: 500, label: "Under $500" },
+  { id: "usd-500-1000", currency: "USD", max: 1000, label: "$500 to $1,000" },
+  { id: "usd-1000-2000", currency: "USD", max: 2000, label: "$1,000 to $2,000" },
+  { id: "usd-2000-plus", currency: "USD", label: "$2,000 or more" },
+  { id: "gel-under-1500", currency: "GEL", max: 1500, label: "Under 1,500₾" },
+  { id: "gel-1500-3000", currency: "GEL", max: 3000, label: "1,500₾ to 3,000₾" },
+  { id: "gel-3000-5000", currency: "GEL", max: 5000, label: "3,000₾ to 5,000₾" },
+  { id: "gel-5000-plus", currency: "GEL", label: "5,000₾ or more" },
   { id: "unsure", label: "Not sure yet" },
 ];
 
@@ -80,9 +86,9 @@ export const contactText = {
       hint: "A few sentences about your business and what you want the website to achieve is perfect.",
       placeholder: "We run a small café and want a website with our menu, opening hours and a map.",
     },
-    care: {
-      label: "Tell me about a monthly care plan",
-      hint: "Hosting, updates, backups and small changes after launch.",
+    hosting: {
+      label: "I also need a domain and hosting",
+      hint: "We register your domain in your name and host the site, {hostingPrice} a year.",
     },
     honeypot: "Leave this field empty",
     consent: "I agree that {name} may use these details to reply to my inquiry, as described in the <privacy>Privacy Policy</privacy>.",
@@ -159,10 +165,10 @@ export const contactText = {
       projectType: "Project type",
       budget: "Budget",
       timeline: "Timeline",
-      care: "Care plan",
+      hosting: "Domain and hosting",
       estimate: "Estimate from the website",
     },
-    careYes: "Yes, please tell me about care plans",
-    careNo: "Not right now",
+    hostingYes: "Yes, I also need a domain and hosting",
+    hostingNo: "Not right now",
   },
 };
