@@ -81,13 +81,14 @@ export const services = [
     icon: "globe",
     eyebrow: "online, in your name",
     title: "Domain and hosting",
-    summary: "Your domain registered and your site hosted for a year, set up and connected by us.",
+    summary: "Your domain and hosting for a year, plus the changes you want along the way, handled by us.",
     description:
-      "We register your domain in your name, put the site on fast, secure hosting with HTTPS and connect everything, so it is online the day it launches. Add it to any website we build, or to a site you already have.",
+      "We register your domain in your name, put the site on fast, secure hosting with HTTPS and connect everything, so it is online the day it launches. For that year, the changes you ask for are included too. Add it to any website we build, or to a site you already have.",
     bullets: [
       "Domain registered in your name",
       "Fast, secure hosting with HTTPS",
       "Set up and connected for you",
+      "Your later changes included",
       "A reminder before every renewal",
     ],
     idealFor: "New sites, and anyone who would rather not deal with registrars and servers.",

@@ -47,9 +47,10 @@ export const processSteps = [
     id: "launch",
     number: "05",
     screen: "launch",
+    optional: true,
     title: "Launch day, handled",
     description:
-      "Domain, hosting, redirects, forms and analytics are connected and tested end to end. Then we flip the switch together and watch the first visits roll in.",
+      "With our domain and hosting option, we register your domain, put the site on fast hosting and test forms, redirects and analytics end to end. Then we flip the switch together. Prefer your own hosting? We hand everything over, ready to go live.",
     url: "yourbusiness.com",
     chips: ["domain connected", "forms tested", "analytics on"],
   },
@@ -57,11 +58,12 @@ export const processSteps = [
     id: "grow",
     number: "06",
     screen: "growth",
+    optional: true,
     title: "Keep improving after launch",
     description:
-      "Your domain and hosting can stay with us, and whenever you want changes we make them, guided by what your analytics say real visitors do.",
+      "With our domain and hosting option, the changes you want after launch are included: send us what to update and we make it, guided by what your analytics say real visitors do.",
     url: "yourbusiness.com/insights",
-    chips: ["domain and hosting", "changes on request", "analytics in plain English"],
+    chips: ["domain and hosting", "changes included", "analytics in plain English"],
   },
 ];
 

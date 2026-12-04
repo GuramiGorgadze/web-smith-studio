@@ -43,6 +43,8 @@ export const sections = {
       "A clear, six-step path from your first idea to a live website, with a real preview to react to long before launch day.",
     cta: "Start with a free call",
     illustration: "Illustration for step {number}: {title}",
+    // Shown next to the steps marked `optional` in process.js.
+    optional: "optional",
   },
 
   workShowcase: {

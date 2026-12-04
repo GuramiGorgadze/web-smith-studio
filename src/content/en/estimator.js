@@ -13,7 +13,7 @@ export const estimatorText = {
     multilingual: { label: "Multiple languages", hint: "Translated pages and language switcher" },
     copywriting: { label: "Copywriting", hint: "We write the words for your pages" },
     analytics: { label: "Analytics and tracking", hint: "Privacy-friendly stats and goals" },
-    hosting: { label: "Domain and hosting", hint: "Your domain and hosting for the first year" },
+    hosting: { label: "Domain and hosting", hint: "Domain, hosting and your later changes, for a year" },
   },
 
   // Where the budget goes (the bars under the price).

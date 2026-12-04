@@ -88,7 +88,7 @@ export const contactText = {
     },
     hosting: {
       label: "I also need a domain and hosting",
-      hint: "We register your domain in your name and host the site, {hostingPrice} a year.",
+      hint: "We register your domain in your name, host the site and make your later changes, {hostingPrice} a year.",
     },
     honeypot: "Leave this field empty",
     consent: "I agree that {name} may use these details to reply to my inquiry, as described in the <privacy>Privacy Policy</privacy>.",

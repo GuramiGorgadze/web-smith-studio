@@ -38,7 +38,7 @@ export const pricingTiers = [
 
 // Under the "Add domain and hosting" switch. {hostingPrice} is filled in the visitor's currency.
 export const hostingNote =
-  "We register your domain in your name and host the site on fast, secure hosting, for {hostingPrice} a year.";
+  "We register your domain in your name, host the site on fast, secure hosting and make the changes you ask for later, for {hostingPrice} a year.";
 
 // Shown on the pricing page under "How pricing works". These are sample terms: edit them to match how you really work.
 export const pricingPrinciples = [

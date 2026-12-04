@@ -6,12 +6,23 @@ import { Section } from "@/components/common/Section";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { WindowFrame } from "@/components/common/WindowFrame";
 import { TourScreen } from "@/components/sections/home/tour/screens";
-import { ButtonLink } from "@/components/ui";
+import { Badge, ButtonLink } from "@/components/ui";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
 import { useI18n } from "@/i18n/I18nContext";
 import { cn } from "@/lib/cn";
 import styles from "./ProcessTour.module.scss";
+
+/** "optional" next to the title of a step marked `optional` in process.js (launching and later changes). */
+function OptionalBadge({ step }) {
+  const { content } = useI18n();
+  if (!step.optional) return null;
+  return (
+    <Badge variant="outline" className={styles.optional}>
+      {content.sections.processTour.optional}
+    </Badge>
+  );
+}
 
 function StepStage({ step }) {
   const { content, t } = useI18n();
@@ -60,7 +71,9 @@ function DesktopTour({ processSteps }) {
             >
               <span className={styles.number}>{item.number}</span>
               <span className={styles.stepBody}>
-                <span className={styles.stepTitle}>{item.title}</span>
+                <span className={styles.stepTitle}>
+                  {item.title} <OptionalBadge step={item} />
+                </span>
                 <span className={styles.stepDescription}>{item.description}</span>
               </span>
             </button>
@@ -82,7 +95,9 @@ function StackedTour({ processSteps }) {
         <li key={item.id} className={styles.card}>
           <div className={styles.cardCopy}>
             <span className={styles.number}>{item.number}</span>
-            <h3 className={styles.cardTitle}>{item.title}</h3>
+            <h3 className={styles.cardTitle}>
+              {item.title} <OptionalBadge step={item} />
+            </h3>
             <p className={styles.stepDescription}>{item.description}</p>
           </div>
           <StepStage step={item} />

@@ -29,13 +29,13 @@ export const faqs = [
     id: "edit",
     question: "Can I edit the site myself afterwards?",
     answer:
-      "If you add the content editor, yes. You can change text, images, prices and blog posts from a friendly dashboard and we will walk you through it in a short training session. Prefer not to? Send us the changes and we will make them for you.",
+      "If you add the content editor, yes. You can change text, images, prices and blog posts from a friendly dashboard and we will walk you through it in a short training session. Prefer not to? With our domain and hosting option, we make the changes for you.",
   },
   {
     id: "hosting",
     question: "Do you handle domains and hosting?",
     answer:
-      "Yes, if you want us to. For {hostingPrice} a year we register your domain in your name, host the site on fast, secure hosting and connect everything. Prefer a provider you already use? We set the site up there instead.",
+      "Yes, if you want us to. For {hostingPrice} a year we register your domain in your name, host the site on fast, secure hosting, connect everything and make the changes you ask for during the year. Prefer a provider you already use? We set the site up there instead.",
   },
   {
     id: "global",
@@ -47,7 +47,7 @@ export const faqs = [
     id: "after",
     question: "What happens after launch?",
     answer:
-      "Every project includes a period of post-launch support for fixes. After that, we make changes whenever you need them, with the price agreed before we start.",
+      "Every project includes a period of post-launch support for fixes. After that, changes are included with our domain and hosting option; without it, we agree the price of each change before we start.",
   },
 ];
 

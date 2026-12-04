@@ -233,3 +233,10 @@
   padding-top: 0;
   color: var(--accent);
 }
+
+// "optional" beside the title of a step the client can skip.
+.optional {
+  margin-left: 0.35rem;
+  vertical-align: 0.3em;
+  letter-spacing: 0;
+}
