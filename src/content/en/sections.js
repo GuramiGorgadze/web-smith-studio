@@ -9,7 +9,7 @@ export const sections = {
     titleHighlight: "hard as you do.",
     lead: "{name} designs and builds fast, beautiful, conversion-focused websites for local shops and international brands, from the first sketch to launch day and long after.",
     primary: "Start your project",
-    secondary: "See our work",
+    secondary: "See our services",
     legal: "By continuing, you agree to our <terms>Terms</terms> and <privacy>Privacy Policy</privacy>.",
   },
 

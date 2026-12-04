@@ -5,7 +5,8 @@ import { services } from "./services.js";
 
 export const primaryNav = [
   { label: "სერვისები", to: "/services", children: services },
-  { label: "ნამუშევრები", to: "/work" },
+  // ნამუშევრების გვერდები გამორთულია, სანამ საჩვენებელი პროექტები არ გვაქვს (იხ. src/routes/router.jsx).
+  // { label: "ნამუშევრები", to: "/work" },
   { label: "პროცესი", to: "/#process" },
   // ფასების გვერდი დროებით გამორთულია (იხ. src/routes/router.jsx).
   // { label: "ფასები", to: "/pricing" },
@@ -20,7 +21,7 @@ export const footerColumns = [
     links: [
       { label: "მთავარი", to: "/" },
       { label: "როგორ ვმუშაობთ", to: "/#process" },
-      { label: "შერჩეული ნამუშევრები", to: "/work" },
+      // { label: "შერჩეული ნამუშევრები", to: "/work" },
       // { label: "ფასები", to: "/pricing" },
       { label: "პროექტის კალკულატორი", to: "/#estimator" },
     ],

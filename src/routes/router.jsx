@@ -14,8 +14,11 @@ const page = (loader) => async () => ({ Component: (await loader()).default });
 const pages = () => [
   { index: true, lazy: page(() => import("@/pages/Home/HomePage")) },
   { path: "services", lazy: page(() => import("@/pages/Services/ServicesPage")) },
-  { path: "work", lazy: page(() => import("@/pages/Work/WorkPage")) },
-  { path: "work/:slug", lazy: page(() => import("@/pages/WorkDetail/WorkDetailPage")) },
+  // The work pages are switched off while there are no projects to show (src/content/<language>/projects.js).
+  // To bring them back, uncomment these two lines, "/work" in `pageRoutes` (vite.config.js), the "Work" links in
+  // src/content/<language>/navigation.js and <WorkShowcase /> in src/pages/Home/HomePage.jsx.
+  // { path: "work", lazy: page(() => import("@/pages/Work/WorkPage")) },
+  // { path: "work/:slug", lazy: page(() => import("@/pages/WorkDetail/WorkDetailPage")) },
   // The pricing page is switched off for now. To bring it back, uncomment this line, "/pricing" in `pageRoutes`
   // (vite.config.js) and the "Pricing" links in src/content/<language>/navigation.js.
   // { path: "pricing", lazy: page(() => import("@/pages/Pricing/PricingPage")) },

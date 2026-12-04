@@ -9,9 +9,9 @@ import { cn } from "@/lib/cn";
 import styles from "./WorkShowcase.module.scss";
 
 // The projects featured on the home page (up to four). A slug that is not in projects.js is skipped.
-// The concept projects featured before are switched off:
-// "harbor-and-pine-cafe", "atelier-voss", "kestrel-logistics", "meridian-capital"
-const featuredSlugs = ["fitofarm-2024"];
+// The section is switched off while there are no projects (see src/pages/Home/HomePage.jsx). Concept projects
+// featured before: "harbor-and-pine-cafe", "atelier-voss", "kestrel-logistics", "meridian-capital"
+const featuredSlugs = [];
 
 /** Featured projects on the home page. A single project gets the whole row, picture and words side by side. */
 export function WorkShowcase() {

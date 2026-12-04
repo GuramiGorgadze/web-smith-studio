@@ -5,7 +5,8 @@ import { services } from "./services.js";
 
 export const primaryNav = [
   { label: "Services", to: "/services", children: services },
-  { label: "Work", to: "/work" },
+  // The work pages are switched off while there are no projects (see src/routes/router.jsx).
+  // { label: "Work", to: "/work" },
   { label: "Process", to: "/#process" },
   // The pricing page is switched off for now (see src/routes/router.jsx).
   // { label: "Pricing", to: "/pricing" },
@@ -20,7 +21,7 @@ export const footerColumns = [
     links: [
       { label: "Home", to: "/" },
       { label: "How we work", to: "/#process" },
-      { label: "Selected work", to: "/work" },
+      // { label: "Selected work", to: "/work" },
       // { label: "Pricing", to: "/pricing" },
       { label: "Project estimator", to: "/#estimator" },
     ],

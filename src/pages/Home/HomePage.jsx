@@ -8,7 +8,8 @@ import { ProcessTour } from "@/components/sections/home/ProcessTour";
 import { ServicesGrid } from "@/components/sections/home/ServicesGrid";
 import { StatsStrip } from "@/components/sections/home/StatsStrip";
 import { TechMarquee } from "@/components/sections/home/TechMarquee";
-import { WorkShowcase } from "@/components/sections/home/WorkShowcase";
+// The work section is switched off while there are no projects (src/content/<language>/projects.js).
+// import { WorkShowcase } from "@/components/sections/home/WorkShowcase";
 import { useI18n } from "@/i18n/I18nContext";
 import { faqJsonLd, organizationJsonLd } from "@/lib/structuredData";
 
@@ -24,7 +25,7 @@ export default function HomePage() {
       <TechMarquee />
       <ServicesGrid />
       <ProcessTour />
-      <WorkShowcase />
+      {/* <WorkShowcase /> */}
       <EstimatorSection />
       <PricingSection />
       <FaqSection />

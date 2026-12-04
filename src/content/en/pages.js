@@ -22,7 +22,7 @@ export const pages = {
   work: {
     seoTitle: "Work",
     seoDescription:
-      "Websites designed and built by Web Smith Studio, including FITOFARM-2024: a four-language site for a Georgian maker of natural dietary supplements.",
+      "Websites designed and built by Web Smith Studio for businesses and organizations: the brief, our approach and what each finished site does.",
     eyebrow: "selected work",
     titleLead: "Real websites for",
     titleHighlight: "real businesses.",
@@ -64,7 +64,7 @@ export const pages = {
     description:
       "Web Smith Studio is a new, remote-first web design studio. We pair careful design with clean engineering, for businesses that want a site they can be proud of.",
     primary: "Start a project",
-    secondary: "See our work",
+    secondary: "See our services",
   },
 
   contact: {

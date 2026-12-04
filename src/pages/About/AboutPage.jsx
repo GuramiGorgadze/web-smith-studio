@@ -37,7 +37,7 @@ export default function AboutPage() {
             <ButtonLink to="/contact" size="lg" iconRight={<ArrowRight size={18} />}>
               {text.primary}
             </ButtonLink>
-            <ButtonLink to="/work" variant="outline" size="lg">
+            <ButtonLink to="/services" variant="outline" size="lg">
               {text.secondary}
             </ButtonLink>
           </>

@@ -34,7 +34,7 @@ npm run server:emails    # builds sample emails to look at: server/.previews/ind
 
 ## What is in it
 
-When Georgian is switched on, every route below also exists in Georgian under `/ka` (`/ka/work`, `/ka/work/fitofarm-2024`, ...).
+When Georgian is switched on, every route below also exists in Georgian under `/ka` (`/ka/services`, `/ka/contact`, ...).
 
 The studio builds landing pages and business and organization websites (no online stores or web apps), with a content editor, blog and news, multiple languages, copywriting and analytics as add-ons.
 
@@ -42,8 +42,8 @@ The studio builds landing pages and business and organization websites (no onlin
 | --- | --- |
 | `/` | Landing page: hero, stats, tech marquee, services, the scroll-driven "how we work" tour, selected work, live project estimator, packages with a domain-and-hosting switch, FAQ and closing call to action |
 | `/services` | Every service in detail, with a sticky section menu that follows your scroll |
-| `/work` | Project grid. Filter tabs appear once projects span two or more categories |
-| `/work/:slug` | Case-study pages: FITOFARM-2024 (a client project, with a screenshot and a link to the live site). The six concept projects are switched off in `projects.js` |
+| `/work` | **Switched off for now** (no projects yet). Project grid; filter tabs appear once projects span two or more categories |
+| `/work/:slug` | **Switched off for now**, with `/work`: there are no projects to show. Case-study pages; a client project can have a screenshot and a link to the live site. The six concept projects are commented out in `projects.js` |
 | `/pricing` | **Switched off for now** (the route is commented out in `src/routes/router.jsx`): packages, how pricing works, the estimator, what is always included, FAQ |
 | `/about` | Story, values and disciplines |
 | `/contact` | Validated inquiry form, prefilled from the estimator and the package and services buttons |
@@ -156,7 +156,7 @@ Page titles and descriptions are set in the browser. Search engines read them fi
 ## Sample content to replace before launch
 
 - Prices, timelines, the "48h / 95+ / 100%" figures, the response-time promise and the three promises under the hero buttons are sample figures. So are the pricing principles on `/pricing` (switched off for now).
-- FITOFARM-2024 under `/work` is a real client project. Its text was written from the live site at fitofarm2024.ge; check the year (2026), the services and the "built with" list, which were inferred, not confirmed. The screenshot in `public/projects/` was taken from the live site. The six fictional concept projects are still in `projects.js`, commented out; they are labelled **Concept** everywhere if you bring one back.
+- There are no projects yet, so the work pages, the home page's work section and the "Work" links are switched off (commented out; `src/routes/router.jsx` lists every place). The six fictional concept projects are still in `projects.js`, commented out; they are labelled **Concept** everywhere if you bring one back.
 - `hello@your-domain.com`, `https://your-domain.com` and the social links are placeholders.
 - There are no testimonials, client logos or results on the site, because none were provided. Add real ones when you have them.
 - **The Georgian text was written by an AI assistant and has not been reviewed by a native speaker.** Have a Georgian speaker read it (the legal pages, prices, form messages and emails above all) before launch. The wording rules used (formal "თქვენ", Latin brand names, ...) are easy to change in `src/content/ka/`; the form greets people by first name ("გმადლობთ, ანა"), which is not always grammatical in Georgian for every name.
