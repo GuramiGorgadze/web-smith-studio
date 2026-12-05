@@ -1,7 +1,8 @@
 import { services } from "./services.js";
 
 // Menus. `to` is a site path without a language ("/work"); the site adds the language when it draws the link.
-// In the footer, {email} stands for the studio's address from src/data/site.js.
+// The studio's email address is shown under the logo in the footer (src/components/layout/Footer.jsx), where it
+// has room to stay on one line. {email} in a label or address stands for it.
 
 export const primaryNav = [
   { label: "Services", to: "/services", children: services },
@@ -36,7 +37,6 @@ export const footerColumns = [
       { label: "About us", to: "/about" },
       { label: "Contact", to: "/contact" },
       { label: "Start a project", to: "/contact" },
-      { label: "{email}", href: "mailto:{email}" },
     ],
   },
   {

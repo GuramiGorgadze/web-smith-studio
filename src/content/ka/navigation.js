@@ -1,7 +1,8 @@
 import { services } from "./services.js";
 
 // მენიუები. `to` არის საიტის გზა ენის გარეშე ("/work"); ბმულს ენას საიტი თავად უმატებს.
-// ქვედა ნაწილში {email} სტუდიის მისამართს ნიშნავს src/data/site.js-დან.
+// სტუდიის ელფოსტა ქვედა ნაწილში ლოგოს ქვეშ ჩანს (src/components/layout/Footer.jsx), სადაც ერთ ხაზზე ეტევა.
+// {email} წარწერაში ან მისამართში მას ნიშნავს.
 
 export const primaryNav = [
   { label: "სერვისები", to: "/services", children: services },
@@ -36,7 +37,6 @@ export const footerColumns = [
       { label: "ჩვენ შესახებ", to: "/about" },
       { label: "კონტაქტი", to: "/contact" },
       { label: "პროექტის დაწყება", to: "/contact" },
-      { label: "{email}", href: "mailto:{email}" },
     ],
   },
   {

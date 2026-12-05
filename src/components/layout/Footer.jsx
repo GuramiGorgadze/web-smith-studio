@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { Container } from "@/components/common/Container";
 import { CurrencySwitch } from "@/components/layout/CurrencySwitch";
@@ -46,6 +46,11 @@ export function Footer() {
             <Badge variant="success" dot>
               {site.availability}
             </Badge>
+            {/* Here rather than in a link column: the address is long and must stay on one line. */}
+            <a href={`mailto:${site.email}`} className={styles.email}>
+              <Mail size={16} aria-hidden="true" />
+              {site.email}
+            </a>
             {/* <LanguageSwitch variant="segmented" className={styles.language} /> */}
             <CurrencySwitch variant="full" className={styles.language} />
           </div>

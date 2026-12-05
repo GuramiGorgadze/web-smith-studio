@@ -164,3 +164,23 @@
     )
   );
 }
+
+// The studio's email address, under the availability badge. It never breaks across lines.
+.email {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  color: var(--muted-foreground);
+  border-radius: radius("xs");
+  transition: color dur("base") $ease-out;
+  @include focus-visible-ring;
+
+  @include hover-device {
+    &:hover {
+      color: var(--foreground);
+    }
+  }
+}
