@@ -8,10 +8,6 @@ export const site = {
   email: import.meta.env.VITE_CONTACT_EMAIL || "g.gorgadze111@gmail.com",
   founded: 2026,
 
-  socials: [
-    { label: "GitHub", href: "https://github.com" },
-    { label: "LinkedIn", href: "https://www.linkedin.com" },
-    { label: "Instagram", href: "https://www.instagram.com" },
-    { label: "Dribbble", href: "https://dribbble.com" },
-  ],
+  // Shown in the footer ("find us") and on the contact page. Add more as the studio opens them.
+  socials: [{ label: "Instagram", href: "https://www.instagram.com/studio.websmith" }],
 };
